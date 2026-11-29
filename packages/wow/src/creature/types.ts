@@ -95,7 +95,7 @@ interface CreatureSearchResponseItem extends KeyBase {
     family?: { id: number; name: Record<Locales, string> };
     id: number;
     is_tameable: boolean;
-    name: Record<Locales, string | undefined>;
+    name: Record<Locales, null | string | undefined>;
     type: { id: number; name: Record<Locales, string> };
   };
 }
