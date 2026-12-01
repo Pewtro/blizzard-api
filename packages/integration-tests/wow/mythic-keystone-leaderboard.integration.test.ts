@@ -40,15 +40,15 @@ interface FoundLeaderboard {
 describe('wow mythic-keystone-leaderboard integration', async () => {
   const client = await getIntegrationTestClient();
   test('fetches leaderboard index and a leaderboard for a connected realm', async () => {
-    const { period, realmIds } = await getLeaderboardContext(client);
+    const { previousPeriod, realmIds } = await getLeaderboardContext(client);
 
     // Not every connected realm has a mythic keystone leaderboard, and the leaderboard of a
-    // dungeon is not published for every period, so the first one that resolves is used.
-    const leaderboard = await findLeaderboard(client, realmIds, period);
+    // dungeon is not necessarily published for the current period, so use a completed period.
+    const leaderboard = await findLeaderboard(client, realmIds, previousPeriod);
 
     expect(
       leaderboard,
-      `No mythic keystone leaderboard found for any of the first ${realmsToSearch} connected realms in period ${period}`,
+      `No mythic keystone leaderboard found for any of the first ${realmsToSearch} connected realms in period ${previousPeriod}`,
     ).toBeDefined();
   });
 
@@ -113,47 +113,109 @@ async function findLeaderboard(
   period: number,
 ): Promise<FoundLeaderboard | undefined> {
   for (const realmId of realmIds.slice(0, realmsToSearch)) {
-    let index: unknown;
-    try {
-      index = await client.sendRequest(mythicKeystoneLeaderboardIndex(realmId), usRequestOptions);
-    } catch {
-      // The connected realm does not have a mythic keystone leaderboard.
+    const dungeons = await getCurrentLeaderboards(client, realmId);
+    if (!dungeons) {
       continue;
     }
 
-    const parsedIndex = mythicKeystoneLeaderboardIndexResponseSchema.safeParse(index);
-    if (!parsedIndex.success) {
-      console.error(
-        `Mythic keystone leaderboard index validation failed for realm ${realmId}:`,
-        prettifyError(parsedIndex.error),
-      );
-      continue;
-    }
-
-    for (const dungeon of parsedIndex.data.current_leaderboards) {
-      try {
-        const leaderboard = await client.sendRequest(
-          mythicKeystoneLeaderboard(realmId, dungeon.id, period),
-          usRequestOptions,
-        );
-        const parsedLeaderboard = mythicKeystoneLeaderboardResponseSchema.safeParse(leaderboard);
-        if (parsedLeaderboard.success) {
-          return {
-            dungeonId: dungeon.id,
-            leadingGroups: parsedLeaderboard.data.leading_groups?.length ?? 0,
-            realmId,
-          };
-        }
-        console.error(
-          `Mythic keystone leaderboard validation failed for realm ${realmId} and dungeon ${dungeon.id}:`,
-          prettifyError(parsedLeaderboard.error),
-        );
-      } catch {
-        // The leaderboard of this dungeon is not published for this period.
-        continue;
-      }
+    const leaderboard = await findLeaderboardForRealm(client, realmId, dungeons, period);
+    if (leaderboard) {
+      return leaderboard;
     }
   }
 
   return undefined;
+}
+
+/**
+ * Gets the current leaderboard index for a connected realm.
+ * @param client The Blizzard API client.
+ * @param realmId The connected realm ID.
+ * @returns The current leaderboards, or undefined when the realm has no leaderboard.
+ */
+async function getCurrentLeaderboards(
+  client: BlizzardApiClient,
+  realmId: number,
+): Promise<Array<{ id: number }> | undefined> {
+  let index: unknown;
+  try {
+    index = await client.sendRequest(mythicKeystoneLeaderboardIndex(realmId), usRequestOptions);
+  } catch (error) {
+    if (!isNotFoundError(error)) {
+      throw error;
+    }
+    // The connected realm does not have a mythic keystone leaderboard.
+    return undefined;
+  }
+
+  const parsedIndex = mythicKeystoneLeaderboardIndexResponseSchema.safeParse(index);
+  if (!parsedIndex.success) {
+    console.error(
+      `Mythic keystone leaderboard index validation failed for realm ${realmId}:`,
+      prettifyError(parsedIndex.error),
+    );
+    return undefined;
+  }
+
+  return parsedIndex.data.current_leaderboards;
+}
+
+/**
+ * Finds a published leaderboard from the current leaderboard index for one realm.
+ * @param client The Blizzard API client.
+ * @param realmId The connected realm ID.
+ * @param dungeons The dungeons currently listed in the leaderboard index.
+ * @param period The mythic keystone period to look for.
+ * @returns The leaderboard, or undefined when none of the dungeons has one for this period.
+ */
+async function findLeaderboardForRealm(
+  client: BlizzardApiClient,
+  realmId: number,
+  dungeons: Array<{ id: number }>,
+  period: number,
+): Promise<FoundLeaderboard | undefined> {
+  for (const dungeon of dungeons) {
+    let response: unknown;
+    try {
+      response = await client.sendRequest(mythicKeystoneLeaderboard(realmId, dungeon.id, period), usRequestOptions);
+    } catch (error) {
+      if (!isNotFoundError(error)) {
+        throw error;
+      }
+      // The leaderboard of this dungeon is not published for this period.
+      continue;
+    }
+
+    const parsedLeaderboard = mythicKeystoneLeaderboardResponseSchema.safeParse(response);
+    if (parsedLeaderboard.success) {
+      return {
+        dungeonId: dungeon.id,
+        leadingGroups: parsedLeaderboard.data.leading_groups?.length ?? 0,
+        realmId,
+      };
+    }
+    console.error(
+      `Mythic keystone leaderboard validation failed for realm ${realmId} and dungeon ${dungeon.id}:`,
+      prettifyError(parsedLeaderboard.error),
+    );
+  }
+
+  return undefined;
+}
+
+/**
+ * Whether an API request failed because the requested resource is not published.
+ * @param error The value thrown by the API client.
+ * @returns True when the error contains an HTTP 404 response.
+ */
+function isNotFoundError(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'response' in error &&
+    typeof error.response === 'object' &&
+    error.response !== null &&
+    'status' in error.response &&
+    error.response.status === 404
+  );
 }
