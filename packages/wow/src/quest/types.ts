@@ -90,7 +90,7 @@ export interface QuestTypeResponse extends ResponseBase {
 }
 
 interface CurrencyReward {
-  reward: NameIdKey;
+  reward: NullishNameIdKey;
   value: number;
 }
 

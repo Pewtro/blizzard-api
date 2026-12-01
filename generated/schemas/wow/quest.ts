@@ -52,7 +52,7 @@ export const questTypeResponseSchema = responseBaseSchema.extend({
 });
 
 const currencyRewardSchema = z.strictObject({
-  reward: nameIdKeySchema,
+  reward: nullishNameIdKeySchema,
   value: z.number(),
 });
 
