@@ -14,7 +14,7 @@ import { getRandomSample } from '../utils/random';
 describe('wow character-profile integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates profile summaries for random guild members', async ({ expect }) => {
-    const roster = await client.sendRequest(guildRoster('laughing-skull', 'echoes'));
+    const roster = await client.sendRequest(guildRoster('turalyon', 'pure'));
     const parsedRoster = guildRosterResponseSchema.safeParse(roster);
     if (!parsedRoster.success) {
       console.error('Guild roster validation failed:', prettifyError(parsedRoster.error));

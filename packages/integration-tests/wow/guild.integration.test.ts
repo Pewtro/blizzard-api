@@ -11,9 +11,9 @@ import { getIntegrationTestClient } from '../utils/client';
 
 describe('wow guild integration', async () => {
   const client = await getIntegrationTestClient();
-  test('fetches guild endpoints for echoes on laughing-skull', async ({ expect }) => {
-    const realm = 'laughing-skull';
-    const guildSlug = 'echoes';
+  test('fetches guild endpoints', async ({ expect }) => {
+    const realm = 'turalyon';
+    const guildSlug = 'pure';
 
     const guildResp = await client.sendRequest(guild(realm, guildSlug));
     const parsedGuild = guildResponseSchema.safeParse(guildResp);
