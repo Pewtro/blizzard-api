@@ -72,7 +72,7 @@ export const creatureTypeIndexResponseSchema = responseBaseSchema.extend({
   creature_types: z.array(nullishNameIdKeySchema),
 });
 
-export const creatureTypeResponseSchema = nameIdSchema.extend(responseBaseSchema.shape);
+export const creatureTypeResponseSchema = nullishNameIdSchema.extend(responseBaseSchema.shape);
 
 export const creatureDisplayMediaResponseSchema = responseBaseSchema.extend({
   assets: z.array(displayMediaAssetSchema),

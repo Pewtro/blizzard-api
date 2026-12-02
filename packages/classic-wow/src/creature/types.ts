@@ -88,7 +88,7 @@ export interface CreatureTypeIndexResponse extends ResponseBase {
  * The response for a creature type.
  * @see {@link https://develop.battle.net/documentation/world-of-warcraft/game-data-apis}
  */
-export interface CreatureTypeResponse extends NameId, ResponseBase {}
+export interface CreatureTypeResponse extends NullishNameId, ResponseBase {}
 
 interface CreatureSearchResponseItem extends KeyBase {
   data: {
