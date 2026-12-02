@@ -36,7 +36,7 @@ export const modifiedCraftingReagentSlotTypeResponseSchema = responseBaseSchema.
       }),
     ),
   ),
-  description: z.string().nullable(),
+  description: z.string().optional().nullable(),
   id: z.number(),
 });
 
