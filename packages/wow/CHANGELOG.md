@@ -1,5 +1,15 @@
 # @blizzard-api/wow
 
+## 4.2.16
+
+### Patch Changes
+
+- 6570805: Mark description as optional for modified crafting reagent slot types
+- d01bf4e: Add optional string slug to guild for character profile summaries
+- da4ea95: Add an optional string slug to guilds
+- 6072988: Add slug as an optional string to guild character achievements
+- 6cda05e: Mark description as nullable for reputation factions
+
 ## 4.2.15
 
 ### Patch Changes
