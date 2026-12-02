@@ -67,6 +67,7 @@ interface Bracket {
 
 interface Character extends NameId {
   realm: Realm;
+  slug?: string;
 }
 
 interface Entry {

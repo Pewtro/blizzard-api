@@ -57,6 +57,7 @@ const realmSchema = keyBaseSchema.extend({
 
 const characterSchema = nameIdSchema.extend({
   realm: realmSchema,
+  slug: z.string().optional(),
 });
 
 const seasonMatchStatisticsSchema = z.strictObject({
