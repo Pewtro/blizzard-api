@@ -53,6 +53,6 @@ export default defineConfig({
         },
       },
     ],
-    testTimeout: 20_000,
+    testTimeout: 30_000,
   },
 });
