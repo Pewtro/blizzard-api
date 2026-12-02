@@ -63,6 +63,7 @@ export interface BaseSearchParameters {
  */
 export interface Character extends NameIdKey {
   realm: Realm;
+  slug?: string;
 }
 
 /**

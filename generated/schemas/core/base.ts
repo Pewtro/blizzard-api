@@ -84,6 +84,7 @@ export const responseBaseSchema = z.strictObject({
 
 export const characterSchema = nameIdKeySchema.extend({
   realm: realmSchema,
+  slug: z.string().optional(),
 });
 
 export const factionSchema = z.strictObject({

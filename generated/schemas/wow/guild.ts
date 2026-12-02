@@ -32,11 +32,7 @@ const recentEventSchema = z.strictObject({
 
 const characterAchievementSchema = z.strictObject({
   achievement: nameIdKeySchema,
-  character: characterSchema.and(
-    z.strictObject({
-      slug: z.string().optional(),
-    }),
-  ),
+  character: characterSchema,
 });
 
 const rgbWithIdSchema = z.strictObject({
