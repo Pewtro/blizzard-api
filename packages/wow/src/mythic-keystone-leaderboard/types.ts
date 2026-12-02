@@ -53,6 +53,7 @@ interface Member {
   profile: Profile;
   specialization: IdKey;
 }
+
 interface MythicRating {
   color: Color;
   rating: number;
@@ -60,6 +61,7 @@ interface MythicRating {
 
 interface Profile extends NameId {
   realm: Realm;
+  slug: string;
 }
 
 interface Realm extends KeyBase {

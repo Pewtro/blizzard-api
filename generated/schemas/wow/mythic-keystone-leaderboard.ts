@@ -33,6 +33,7 @@ const realmSchema = keyBaseSchema.extend({
 
 const profileSchema = nameIdSchema.extend({
   realm: realmSchema,
+  slug: z.string(),
 });
 
 const memberSchema = z.strictObject({
