@@ -72,7 +72,7 @@ interface CategoryProgress {
 
 interface CharacterAchievement {
   achievement: NameIdKey;
-  character: Character;
+  character: Character & { slug?: string };
 }
 
 interface ChildCriterum {
