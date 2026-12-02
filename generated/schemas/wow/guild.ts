@@ -8,6 +8,7 @@ import {
   hrefSchema,
   idKeySchema,
   nameIdKeySchema,
+  nameIdSchema,
   realmSchema,
   responseBaseSchema,
 } from '../core';
@@ -81,6 +82,7 @@ const rosterMemberCharacterSchema = characterSchema.extend({
   level: z.number(),
   playable_class: idKeySchema,
   playable_race: idKeySchema,
+  slug: z.string(),
 });
 
 const achievementSchema = z.strictObject({
@@ -129,19 +131,18 @@ const activityElementSchema = z.strictObject({
   timestamp: z.number(),
 });
 
-export const guildResponseSchema = responseBaseSchema.extend({
+export const guildResponseSchema = nameIdSchema.extend(responseBaseSchema.shape).extend({
   achievement_points: z.number(),
   achievements: hrefSchema,
   activity: hrefSchema,
   created_timestamp: z.number(),
   crest: crestSchema,
   faction: factionSchema,
-  id: z.number(),
   member_count: z.number(),
-  name: z.string(),
   name_search: z.string(),
   realm: realmSchema,
   roster: hrefSchema,
+  slug: z.string(),
 });
 
 export const guildRosterResponseSchema = responseBaseSchema.extend({

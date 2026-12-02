@@ -5,6 +5,7 @@ import type {
   Factions,
   Href,
   IdKey,
+  NameId,
   NameIdKey,
   Realm,
   ResponseBase,
@@ -24,19 +25,18 @@ export interface GuildActivityResponse extends ResponseBase {
   guild: Guild;
 }
 
-export interface GuildResponse extends ResponseBase {
+export interface GuildResponse extends NameId, ResponseBase {
   achievement_points: number;
   achievements: Href;
   activity: Href;
   created_timestamp: number;
   crest: Crest;
   faction: Faction;
-  id: number;
   member_count: number;
-  name: string;
   name_search: string;
   realm: Realm;
   roster: Href;
+  slug: string;
 }
 
 export interface GuildRosterResponse extends ResponseBase {
@@ -136,4 +136,5 @@ interface RosterMemberCharacter extends Character {
   level: number;
   playable_class: IdKey;
   playable_race: IdKey;
+  slug: string;
 }
