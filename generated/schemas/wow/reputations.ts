@@ -37,7 +37,7 @@ const tierSchema = nameIdSchema.extend({
 
 export const reputationFactionResponseSchema = nullishNameIdSchema.extend(responseBaseSchema.shape).extend({
   can_paragon: z.boolean().optional(),
-  description: z.string().optional(),
+  description: z.string().optional().nullable(),
   factions: z.array(nullishNameIdKeySchema).optional(),
   header_shows_bar: z.boolean().optional(),
   is_header: z.boolean().optional(),
