@@ -1,5 +1,11 @@
 # @blizzard-api/classic-wow
 
+## 4.3.9
+
+### Patch Changes
+
+- 8357f77: Mark creature type name as nullable
+
 ## 4.3.8
 
 ### Patch Changes
