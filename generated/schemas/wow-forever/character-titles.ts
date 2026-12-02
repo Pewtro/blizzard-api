@@ -3,7 +3,12 @@ import { z } from 'zod';
 import { nameIdKeySchema, responseBaseSchema } from '../core';
 import { characterReferenceSchema } from './shared';
 
+const activeTitleSchema = nameIdKeySchema.extend({
+  display_string: z.string(),
+});
+
 export const characterTitlesSummaryResponseSchema = responseBaseSchema.extend({
+  active_title: activeTitleSchema.optional(),
   character: characterReferenceSchema,
   titles: z.array(nameIdKeySchema).optional(),
 });
