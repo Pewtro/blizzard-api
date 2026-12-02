@@ -16,6 +16,7 @@ const covenantProgressSchema = z.strictObject({
 const guildSchema = nameIdKeySchema.extend({
   faction: factionSchema,
   realm: realmSchema,
+  slug: z.string().optional(),
 });
 
 export const characterProfileSummaryResponseSchema = responseBaseSchema.extend({

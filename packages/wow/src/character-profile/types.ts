@@ -53,4 +53,5 @@ interface CovenantProgress {
 interface Guild extends NameIdKey {
   faction: Faction;
   realm: Realm;
+  slug?: string;
 }
