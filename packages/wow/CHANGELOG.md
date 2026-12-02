@@ -1,5 +1,16 @@
 # @blizzard-api/wow
 
+## 4.2.15
+
+### Patch Changes
+
+- 52938a1: Add slug as a property on each member of a group on mythic keystone leaderboard
+- 721051f: Mark currency reward names as nullable
+- 504c225: Add trade_skill_spell as a possible quest reward
+- d6d8d19: Mark decor items as optional
+- 8357f77: Mark creature type name as nullable
+- d4d9a9b: Add slug to characters on pvp leaderboard
+
 ## 4.2.14
 
 ### Patch Changes

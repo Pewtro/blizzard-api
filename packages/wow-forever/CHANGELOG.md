@@ -1,5 +1,12 @@
 # @blizzard-api/wow-forever
 
+## 0.3.11
+
+### Patch Changes
+
+- 4a71e62: Mark trade_skill_spell name in quest rewards nullable
+- 50570f5: Add active_title as a property on character titles summary
+
 ## 0.3.10
 
 ### Patch Changes
