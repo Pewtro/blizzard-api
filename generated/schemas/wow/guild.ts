@@ -21,6 +21,7 @@ const categoryProgressSchema = z.strictObject({
 const guildSchema = nameIdKeySchema.extend({
   faction: factionSchema,
   realm: realmSchema,
+  slug: z.string().optional(),
 });
 
 const recentEventSchema = z.strictObject({
