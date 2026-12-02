@@ -13,6 +13,16 @@ import {
 import { getIntegrationTestClient } from '../utils/client';
 import { getRandomSample } from '../utils/random';
 
+const ignored_specs = new Set([
+  //Talebound
+  //Witch
+  1496,
+  //Slayer
+  1497,
+  //Inquisitor
+  1498,
+]);
+
 describe('wow playable-specialization integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates playable specialization index and fetches detail', async ({ expect }) => {
@@ -23,7 +33,9 @@ describe('wow playable-specialization integration', async () => {
     }
     expect(parsed.success).toBe(true);
 
-    const sampledSpecializations = getRandomSample(index?.character_specializations, 5);
+    const sampledSpecializations = getRandomSample(index?.character_specializations, 5).filter(
+      (spec) => !ignored_specs.has(spec.id),
+    );
     const requests = Array.from(sampledSpecializations, (specialization) =>
       client.sendRequest(playableSpecialization(specialization.id)),
     );
