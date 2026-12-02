@@ -82,7 +82,7 @@ export interface AchievementResponse extends NullishNameId, ResponseBase {
   guild_reward_items?: Array<NameIdKey>;
   is_account_wide: boolean;
   media: IdKey;
-  next_achievement?: NameIdKey;
+  next_achievement?: NullishNameIdKey;
   points: number;
   prerequisite_achievement?: NameIdKey;
   requirements?: { faction: Faction };
