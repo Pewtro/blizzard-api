@@ -51,7 +51,7 @@ export const questTypeResponseSchema = responseBaseSchema.extend({
   type: z.string(),
 });
 
-const currencyRewardSchema = z.strictObject({
+const genericRewardSchema = z.strictObject({
   reward: nullishNameIdKeySchema,
   value: z.number(),
 });
@@ -85,11 +85,6 @@ const questRewardItemsSchema = z.strictObject({
   items: z.array(questRewardIndividualItemSchema).optional(),
 });
 
-const reputationSchema = z.strictObject({
-  reward: nameIdKeySchema,
-  value: z.number(),
-});
-
 const reputationRequirementSchema = z.strictObject({
   faction: nameIdKeySchema,
   max_reputation: z.number().optional(),
@@ -117,7 +112,7 @@ const requirementsSchema = z.strictObject({
 });
 
 const rewardsSchema = z.strictObject({
-  currency: z.array(currencyRewardSchema).optional(),
+  currency: z.array(genericRewardSchema).optional(),
   experience: z.number().optional(),
   follower: z
     .strictObject({
@@ -128,7 +123,8 @@ const rewardsSchema = z.strictObject({
   honor: z.number().optional(),
   items: questRewardItemsSchema.optional(),
   money: moneySchema.optional(),
-  reputations: z.array(reputationSchema).optional(),
+  reputations: z.array(genericRewardSchema).optional(),
+  skill: genericRewardSchema.optional(),
   spell: nameIdKeySchema.optional(),
   trade_skill_spell: nullishNameIdKeySchema.optional(),
 });

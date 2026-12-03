@@ -89,7 +89,7 @@ export interface QuestTypeResponse extends ResponseBase {
   type: string;
 }
 
-interface CurrencyReward {
+interface GenericReward {
   reward: NullishNameIdKey;
   value: number;
 }
@@ -120,11 +120,6 @@ interface QuestRewardItems {
   items?: Array<QuestRewardIndividualItem>;
 }
 
-interface Reputation {
-  reward: NameIdKey;
-  value: number;
-}
-
 interface ReputationRequirement {
   faction: NameIdKey;
   max_reputation?: number;
@@ -142,7 +137,7 @@ interface Requirements {
 }
 
 interface Rewards {
-  currency?: Array<CurrencyReward>;
+  currency?: Array<GenericReward>;
   experience?: number;
   follower?: {
     alliance: NameId;
@@ -151,7 +146,8 @@ interface Rewards {
   honor?: number;
   items?: QuestRewardItems;
   money?: Money;
-  reputations?: Array<Reputation>;
+  reputations?: Array<GenericReward>;
+  skill?: GenericReward;
   spell?: NameIdKey;
   trade_skill_spell?: NullishNameIdKey;
 }
