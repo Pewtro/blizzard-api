@@ -73,7 +73,7 @@ export const achievementResponseSchema = nullishNameIdSchema.extend(responseBase
   media: idKeySchema,
   next_achievement: nullishNameIdKeySchema.optional(),
   points: z.number(),
-  prerequisite_achievement: nameIdKeySchema.optional(),
+  prerequisite_achievement: nullishNameIdKeySchema.optional(),
   requirements: z
     .strictObject({
       faction: factionSchema,

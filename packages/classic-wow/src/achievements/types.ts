@@ -84,7 +84,7 @@ export interface AchievementResponse extends NullishNameId, ResponseBase {
   media: IdKey;
   next_achievement?: NullishNameIdKey;
   points: number;
-  prerequisite_achievement?: NameIdKey;
+  prerequisite_achievement?: NullishNameIdKey;
   requirements?: { faction: Faction };
   reward_description?: null | string;
   reward_item?: NameIdKey;
