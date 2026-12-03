@@ -1,5 +1,13 @@
 # @blizzard-api/wow
 
+## 4.2.17
+
+### Patch Changes
+
+- a5e9562: Add slug to guild and guild roster member responses
+- Updated dependencies [559423d]
+  - @blizzard-api/core@4.5.3
+
 ## 4.2.16
 
 ### Patch Changes
