@@ -1,5 +1,11 @@
 # @blizzard-api/core
 
+## 4.5.3
+
+### Patch Changes
+
+- 559423d: Add slug as optional string to character interface
+
 ## 4.5.2
 
 ### Patch Changes

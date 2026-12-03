@@ -1,5 +1,12 @@
 # @blizzard-api/wow-forever
 
+## 0.3.12
+
+### Patch Changes
+
+- Updated dependencies [559423d]
+  - @blizzard-api/core@4.5.3
+
 ## 0.3.11
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @blizzard-api/d3
 
+## 3.1.12
+
+### Patch Changes
+
+- Updated dependencies [559423d]
+  - @blizzard-api/core@4.5.3
+
 ## 3.1.11
 
 ### Patch Changes

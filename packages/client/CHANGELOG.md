@@ -1,5 +1,12 @@
 # @blizzard-api/client
 
+## 5.5.9
+
+### Patch Changes
+
+- Updated dependencies [559423d]
+  - @blizzard-api/core@4.5.3
+
 ## 5.5.8
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @blizzard-api/classic-wow
 
+## 4.3.11
+
+### Patch Changes
+
+- 769cfa6: Mark prerequisite_achievement name as nullable for achievements
+- e4e0325: Mark next_achievement name as nullable for achievements
+- Updated dependencies [559423d]
+  - @blizzard-api/core@4.5.3
+
 ## 4.3.10
 
 ### Patch Changes
