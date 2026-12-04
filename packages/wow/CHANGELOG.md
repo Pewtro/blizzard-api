@@ -1,5 +1,15 @@
 # @blizzard-api/wow
 
+## 4.3.0
+
+### Minor Changes
+
+- 7934699: Add skill as a possible quest reward
+
+### Patch Changes
+
+- 371416d: Mark verbose_name in item subclass responses as nullable
+
 ## 4.2.17
 
 ### Patch Changes
