@@ -5,7 +5,7 @@ export interface AuctionHouseIndexResponse extends ResponseBase {
 }
 
 export interface AuctionsResponse extends NameId, ResponseBase {
-  auctions: Array<Auction>;
+  auctions?: Array<Auction>;
   connected_realm: Href;
 }
 

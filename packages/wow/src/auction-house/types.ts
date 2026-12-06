@@ -13,7 +13,7 @@ export interface AuctionHouseCommoditiesResponse extends ResponseBase {
  * @see {@link https://develop.battle.net/documentation/world-of-warcraft/game-data-apis}
  */
 export interface AuctionHouseResponse extends ResponseBase {
-  auctions: Array<AuctionHousePosting>;
+  auctions?: Array<AuctionHousePosting>;
   commodities: {
     href: string;
   };

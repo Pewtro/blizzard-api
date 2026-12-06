@@ -45,7 +45,7 @@ const auctionHouseCommoditySchema = z.strictObject({
 });
 
 export const auctionHouseResponseSchema = responseBaseSchema.extend({
-  auctions: z.array(auctionHousePostingSchema),
+  auctions: z.array(auctionHousePostingSchema).optional(),
   commodities: z.strictObject({
     href: z.string(),
   }),

@@ -20,6 +20,6 @@ const auctionSchema = z.strictObject({
 });
 
 export const auctionsResponseSchema = nameIdSchema.extend(responseBaseSchema.shape).extend({
-  auctions: z.array(auctionSchema),
+  auctions: z.array(auctionSchema).optional(),
   connected_realm: hrefSchema,
 });
