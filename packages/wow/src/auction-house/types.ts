@@ -1,4 +1,4 @@
-import type { ResponseBase } from '@blizzard-api/core';
+import type { Href, ResponseBase } from '@blizzard-api/core';
 
 /**
  * Interface for a response from the auction house commodities endpoint.
@@ -14,12 +14,8 @@ export interface AuctionHouseCommoditiesResponse extends ResponseBase {
  */
 export interface AuctionHouseResponse extends ResponseBase {
   auctions?: Array<AuctionHousePosting>;
-  commodities: {
-    href: string;
-  };
-  connected_realm: {
-    href: string;
-  };
+  commodities: Href;
+  connected_realm: Href;
 }
 
 interface AuctionHouseCommodity {

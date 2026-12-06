@@ -76,7 +76,7 @@ interface Column {
 interface EraLeaderboard {
   hardcore?: boolean;
   hero_class_string?: string;
-  ladder: Self;
+  ladder: Href;
   team_size: number;
 }
 
@@ -122,8 +122,4 @@ interface RowData {
   number?: number;
   string?: string;
   timestamp?: number;
-}
-
-interface Self {
-  href: string;
 }

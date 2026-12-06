@@ -9,6 +9,13 @@ export const eraIndexResponseSchema = responseBaseSchema.extend({
   last_update_time: z.string(),
 });
 
+const eraLeaderboardSchema = z.strictObject({
+  hardcore: z.boolean().optional(),
+  hero_class_string: z.string().optional(),
+  ladder: hrefSchema,
+  team_size: z.number(),
+});
+
 export const seasonIndexResponseSchema = responseBaseSchema.extend({
   current_season: z.number(),
   generated_by: z.string(),
@@ -44,10 +51,6 @@ const leaderboardIdSchema = z.union([
   z.literal('RiftTime'),
 ]);
 
-const selfSchema = z.strictObject({
-  href: z.string(),
-});
-
 const rowDataSchema = z.strictObject({
   id: leaderboardIdSchema,
   number: z.number().optional(),
@@ -75,11 +78,12 @@ const rowSchema = z.strictObject({
   player: z.array(playerSchema),
 });
 
-const eraLeaderboardSchema = z.strictObject({
-  hardcore: z.boolean().optional(),
-  hero_class_string: z.string().optional(),
-  ladder: selfSchema,
-  team_size: z.number(),
+export const eraResponseSchema = responseBaseSchema.extend({
+  era_id: z.number(),
+  era_start_date: z.number(),
+  generated_by: z.string(),
+  last_update_time: z.string(),
+  leaderboard: z.array(eraLeaderboardSchema),
 });
 
 export const seasonLeaderboardResponseSchema = responseBaseSchema.extend({
@@ -121,12 +125,4 @@ export const eraLeaderboardResponseSchema = responseBaseSchema.extend({
   last_update_time: z.string(),
   row: z.array(rowSchema),
   title: z.string(),
-});
-
-export const eraResponseSchema = responseBaseSchema.extend({
-  era_id: z.number(),
-  era_start_date: z.number(),
-  generated_by: z.string(),
-  last_update_time: z.string(),
-  leaderboard: z.array(eraLeaderboardSchema),
 });
