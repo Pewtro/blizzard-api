@@ -1,5 +1,11 @@
 # @blizzard-api/classic-wow
 
+## 4.3.12
+
+### Patch Changes
+
+- 1097594: Mark auctions as optional
+
 ## 4.3.11
 
 ### Patch Changes
