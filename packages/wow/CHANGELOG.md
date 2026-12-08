@@ -1,5 +1,11 @@
 # @blizzard-api/wow
 
+## 4.3.1
+
+### Patch Changes
+
+- 1097594: Mark auctions as optional
+
 ## 4.3.0
 
 ### Minor Changes
