@@ -1,4 +1,4 @@
-import type { ResponseBase } from '@blizzard-api/core';
+import type { NameId, ResponseBase } from '@blizzard-api/core';
 import type { CharacterReference } from '../shared/types';
 
 /**
@@ -8,5 +8,17 @@ import type { CharacterReference } from '../shared/types';
 export interface CharacterPvpSummaryResponse extends ResponseBase {
   character: CharacterReference;
   honorable_kills: number;
+  pvp_map_statistics?: Array<PvpMapStatistic>;
   pvp_rank: number;
+}
+
+interface MatchStatistics {
+  lost: number;
+  played: number;
+  won: number;
+}
+
+interface PvpMapStatistic {
+  match_statistics: MatchStatistics;
+  world_map: NameId;
 }
