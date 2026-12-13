@@ -79,10 +79,10 @@ const expansionWithRaidInstancesSchema = z.strictObject({
 });
 
 export const characterDungeonsResponseSchema = responseBaseSchema.extend({
-  expansions: z.array(expansionWithDungeonInstancesSchema),
+  expansions: z.array(expansionWithDungeonInstancesSchema).optional(),
 });
 
 export const characterRaidsResponseSchema = responseBaseSchema.extend({
   character: characterSchema,
-  expansions: z.array(expansionWithRaidInstancesSchema),
+  expansions: z.array(expansionWithRaidInstancesSchema).optional(),
 });

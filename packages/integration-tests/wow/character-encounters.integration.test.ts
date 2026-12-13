@@ -6,14 +6,15 @@ import {
   characterEncountersSummaryResponseSchema,
   characterRaidsResponseSchema,
 } from '../../../generated/schemas/wow';
+import { requestWithRandomWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 
 describe('wow character-encounters integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character encounters', async ({ expect }) => {
-    const realm = 'laughing-skull';
-    const character = 'putro';
-    const encounters = await client.sendRequest(characterEncountersSummary(realm, character));
+    const { response: encounters } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterEncountersSummary(realm, name)),
+    );
     const parsed = characterEncountersSummaryResponseSchema.safeParse(encounters);
     if (!parsed.success) {
       console.error('Character encounters validation failed:', prettifyError(parsed.error));
@@ -21,14 +22,18 @@ describe('wow character-encounters integration', async () => {
     expect(parsed.success).toBe(true);
 
     // Validate dungeons and raids endpoints referenced by the summary
-    const dungeons = await client.sendRequest(characterDungeons(realm, character));
+    const { response: dungeons } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterDungeons(realm, name)),
+    );
     const parsedDungeons = characterDungeonsResponseSchema.safeParse(dungeons);
     if (!parsedDungeons.success) {
       console.error('Character dungeons validation failed:', prettifyError(parsedDungeons.error));
     }
     expect(parsedDungeons.success).toBe(true);
 
-    const raids = await client.sendRequest(characterRaids(realm, character));
+    const { response: raids } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterRaids(realm, name)),
+    );
     const parsedRaids = characterRaidsResponseSchema.safeParse(raids);
     if (!parsedRaids.success) {
       console.error('Character raids validation failed:', prettifyError(parsedRaids.error));

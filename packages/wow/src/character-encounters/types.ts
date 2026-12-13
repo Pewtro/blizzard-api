@@ -1,7 +1,7 @@
 import type { Character, Href, NameIdKey, ResponseBase } from '@blizzard-api/core';
 
 export interface CharacterDungeonsResponse extends ResponseBase {
-  expansions: Array<ExpansionWithDungeonInstances>;
+  expansions?: Array<ExpansionWithDungeonInstances>;
 }
 
 export interface CharacterEncountersSummaryResponse extends ResponseBase {
@@ -12,7 +12,7 @@ export interface CharacterEncountersSummaryResponse extends ResponseBase {
 
 export interface CharacterRaidsResponse extends ResponseBase {
   character: Character;
-  expansions: Array<ExpansionWithRaidInstances>;
+  expansions?: Array<ExpansionWithRaidInstances>;
 }
 
 interface DungeonDifficulties {
