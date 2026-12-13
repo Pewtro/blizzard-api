@@ -13,6 +13,7 @@ export interface CharacterProfessionsSummaryResponse extends ResponseBase {
 
 interface Primary {
   profession: NameIdKey;
+  specialization?: NameIdKey;
   tiers: Array<Tier>;
 }
 

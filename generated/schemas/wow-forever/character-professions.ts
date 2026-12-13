@@ -19,6 +19,7 @@ const secondarySchema = z.strictObject({
 
 const primarySchema = z.strictObject({
   profession: nameIdKeySchema,
+  specialization: nameIdKeySchema.optional(),
   tiers: z.array(tierSchema),
 });
 
