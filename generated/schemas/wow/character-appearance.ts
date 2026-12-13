@@ -7,7 +7,6 @@ import {
   genderSchema,
   idKeySchema,
   nameIdKeySchema,
-  nameIdSchema,
   responseBaseSchema,
 } from '../core';
 
@@ -28,7 +27,7 @@ const itemSchema = z.strictObject({
 
 const rgbWithIdSchema = z.strictObject({
   id: z.number(),
-  rgba: colorSchema,
+  rgba: colorSchema.optional(),
 });
 
 const choiceSchema = z.strictObject({
@@ -39,7 +38,10 @@ const choiceSchema = z.strictObject({
 
 const customizationSchema = z.strictObject({
   choice: choiceSchema,
-  option: nameIdSchema,
+  option: z.strictObject({
+    id: z.number(),
+    name: z.string().optional().nullable(),
+  }),
 });
 
 const borderEmblemSchema = z.strictObject({

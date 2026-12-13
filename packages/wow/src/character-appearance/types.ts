@@ -1,4 +1,4 @@
-import type { Character, Color, Faction, Gender, IdKey, NameId, NameIdKey, ResponseBase } from '@blizzard-api/core';
+import type { Character, Color, Faction, Gender, IdKey, NameIdKey, ResponseBase } from '@blizzard-api/core';
 
 export interface CharacterAppearanceResponse extends ResponseBase {
   active_spec: NameIdKey;
@@ -26,7 +26,7 @@ interface Choice {
 
 interface Customization {
   choice: Choice;
-  option: NameId;
+  option: Option;
 }
 
 interface GuildCrest {
@@ -47,7 +47,12 @@ interface Item {
   subclass?: number;
 }
 
+interface Option {
+  id: number;
+  name?: null | string;
+}
+
 interface RGBWithId {
   id: number;
-  rgba: Color;
+  rgba?: Color;
 }
