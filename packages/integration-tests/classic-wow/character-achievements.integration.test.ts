@@ -8,35 +8,27 @@ import {
   characterAchievementsSummaryResponseSchema,
   characterAchievementStatisticsResponseSchema,
 } from '../../../generated/schemas/classic-wow';
+import { requestWithRandomClassicWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 
 describe('classic-wow character achievements integration', async () => {
   const client = await getIntegrationTestClient();
   test('fetches achievements summary and statistics for a character', async ({ expect }) => {
-    const realm = 'shekzeer';
-    const character = 'putro';
-
-    const summary = await client.sendRequest(characterAchievementsSummary('profile-classic', realm, character));
+    const { response: summary } = await requestWithRandomClassicWowCharacter('profile-classic', ({ name, realm }) =>
+      client.sendRequest(characterAchievementsSummary('profile-classic', realm, name)),
+    );
     const parsedSummary = characterAchievementsSummaryResponseSchema.safeParse(summary);
     if (!parsedSummary.success) {
-      console.error(
-        'Character achievements summary validation failed:',
-        realm,
-        character,
-        prettifyError(parsedSummary.error),
-      );
+      console.error('Character achievements summary validation failed:', prettifyError(parsedSummary.error));
     }
     expect(parsedSummary.success).toBe(true);
 
-    const stats = await client.sendRequest(characterAchievementStatistics('profile-classic', realm, character));
+    const { response: stats } = await requestWithRandomClassicWowCharacter('profile-classic', ({ name, realm }) =>
+      client.sendRequest(characterAchievementStatistics('profile-classic', realm, name)),
+    );
     const parsedStats = characterAchievementStatisticsResponseSchema.safeParse(stats);
     if (!parsedStats.success) {
-      console.error(
-        'Character achievement statistics validation failed:',
-        realm,
-        character,
-        prettifyError(parsedStats.error),
-      );
+      console.error('Character achievement statistics validation failed:', prettifyError(parsedStats.error));
     }
     expect(parsedStats.success).toBe(true);
   });

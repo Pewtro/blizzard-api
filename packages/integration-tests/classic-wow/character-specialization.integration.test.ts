@@ -2,6 +2,7 @@ import { characterSpecializationsSummary } from '@blizzard-api/classic-wow/chara
 import { describe, expect, test } from 'vitest';
 import { prettifyError } from 'zod';
 import { characterSpecializationsSummaryResponseSchema } from '../../../generated/schemas/classic-wow';
+import { requestWithRandomClassicWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 
 describe('classic-wow character specialization integration', async () => {
@@ -13,7 +14,15 @@ describe('classic-wow character specialization integration', async () => {
   ] as const)(
     'fetches specialization summary for a character on $namespace',
     async ({ character, namespace, realm }) => {
-      const resp = await client.sendRequest(characterSpecializationsSummary(namespace, realm, character));
+      let resp: unknown;
+      if (namespace === 'profile-classic1x') {
+        resp = await client.sendRequest(characterSpecializationsSummary(namespace, realm, character));
+      } else {
+        const request = await requestWithRandomClassicWowCharacter(namespace, ({ name, realm: characterRealm }) =>
+          client.sendRequest(characterSpecializationsSummary(namespace, characterRealm, name)),
+        );
+        resp = request.response;
+      }
       const parsed = characterSpecializationsSummaryResponseSchema.safeParse(resp);
       if (!parsed.success) {
         console.error(
