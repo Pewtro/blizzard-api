@@ -62,5 +62,5 @@ interface Item {
 
 interface RGBWithId {
   id: number;
-  rgba: Color;
+  rgba?: Color;
 }

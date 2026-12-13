@@ -26,7 +26,7 @@ const itemSchema = z.strictObject({
 
 const rgbWithIdSchema = z.strictObject({
   id: z.number(),
-  rgba: colorSchema,
+  rgba: colorSchema.optional(),
 });
 
 const choiceSchema = z.strictObject({
