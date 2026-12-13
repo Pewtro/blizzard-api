@@ -4,11 +4,11 @@ export interface CharacterSoulbindsResponse extends ResponseBase {
   character: Character;
   chosen_covenant: NameIdKey;
   renown_level: number;
-  soulbinds: Array<Soulbind>;
+  soulbinds?: Array<Soulbind>;
 }
 
 interface ConduitSocket {
-  socket: Socket;
+  socket?: Socket;
   type: TypeClass;
 }
 
@@ -20,7 +20,7 @@ interface Socket {
 interface Soulbind {
   is_active?: boolean;
   soulbind: NameIdKey;
-  traits: Array<Trait>;
+  traits?: Array<Trait>;
 }
 
 interface Trait {

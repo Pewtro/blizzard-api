@@ -12,7 +12,7 @@ const typeClassSchema = nameTypeSchema.extend({
 });
 
 const conduitSocketSchema = z.strictObject({
-  socket: socketSchema,
+  socket: socketSchema.optional(),
   type: typeClassSchema,
 });
 
@@ -26,12 +26,12 @@ const traitSchema = z.strictObject({
 const soulbindSchema = z.strictObject({
   is_active: z.boolean().optional(),
   soulbind: nameIdKeySchema,
-  traits: z.array(traitSchema),
+  traits: z.array(traitSchema).optional(),
 });
 
 export const characterSoulbindsResponseSchema = responseBaseSchema.extend({
   character: characterSchema,
   chosen_covenant: nameIdKeySchema,
   renown_level: z.number(),
-  soulbinds: z.array(soulbindSchema),
+  soulbinds: z.array(soulbindSchema).optional(),
 });
