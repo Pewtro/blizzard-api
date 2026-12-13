@@ -146,6 +146,7 @@ const setSchema = z.strictObject({
   effects: z.array(effectSchema),
   item_set: nameIdKeySchema,
   items: z.array(itemElementSchema),
+  legacy: z.boolean().optional(),
 });
 
 const equippedItemSchema = z.strictObject({
