@@ -1,5 +1,15 @@
 # @blizzard-api/classic-wow
 
+## 4.4.0
+
+### Minor Changes
+
+- e147d09: Add reputations as a part of character profile summaries
+
+### Patch Changes
+
+- 1097594: Mark auctions as optional
+
 ## 4.3.11
 
 ### Patch Changes
