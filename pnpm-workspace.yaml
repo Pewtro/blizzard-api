@@ -16,7 +16,15 @@ minimumReleaseAgeExclude:
 
 # deduplicates compatible dependency versions during installation
 autoDedupe: true
+# Keep TypeDoc and its transitive consumers on minimatch's fixed major.
+# TypeDoc's use of the removed v10 matchOne API is patched below.
+overrides:
+  'minimatch@10': 11.0.10
+
 lockfile:
   includeResolutionSettings: true
 # saves available @types/* packages in devDependencies alongside registry dependencies
 saveTypes: true
+# Adapt TypeDoc's partial-path matching to minimatch v11.
+patchedDependencies:
+  typedoc@0.28.20: patches/typedoc@0.28.20.patch
