@@ -8,6 +8,7 @@ import {
   characterProfileSummaryResponseSchema,
 } from '../../../generated/schemas/wow';
 import { guildRosterResponseSchema } from '../../../generated/schemas/wow/guild';
+import { getRandomWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 import { getRandomSample } from '../utils/random';
 
@@ -46,7 +47,8 @@ describe('wow character-profile integration', async () => {
   });
 
   test('validates character profile status', async ({ expect }) => {
-    const status = await client.sendRequest(characterProfileStatus('laughing-skull', 'putro'));
+    const character = await getRandomWowCharacter();
+    const status = await client.sendRequest(characterProfileStatus(character.realm, character.name));
     const parsedStatus = characterProfileStatusResponseSchema.safeParse(status);
     if (!parsedStatus.success) {
       console.error('Character profile status validation failed:', prettifyError(parsedStatus.error));
@@ -55,7 +57,8 @@ describe('wow character-profile integration', async () => {
   });
 
   test('confirms the currently disabled character house endpoint returns 404', async ({ expect }) => {
-    await expect(client.sendRequest(characterHouse('laughing-skull', 'putro', 1))).rejects.toMatchObject({
+    const character = await getRandomWowCharacter();
+    await expect(client.sendRequest(characterHouse(character.realm, character.name, 1))).rejects.toMatchObject({
       response: { status: 404 },
     });
   });

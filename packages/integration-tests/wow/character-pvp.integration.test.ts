@@ -8,15 +8,16 @@ import {
   pvpLeaderboardResponseSchema,
   pvpSeasonIndexResponseSchema,
 } from '../../../generated/schemas/wow';
+import { requestWithRandomWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 import { getRandomSample } from '../utils/random';
 
 describe('wow character-pvp integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character pvp summary', async ({ expect }) => {
-    const realm = 'laughing-skull';
-    const character = 'putro';
-    const resp = await client.sendRequest(characterPvpSummary(realm, character));
+    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterPvpSummary(realm, name)),
+    );
     const parsed = characterPvpSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
       console.error('Character pvp summary validation failed:', prettifyError(parsed.error));

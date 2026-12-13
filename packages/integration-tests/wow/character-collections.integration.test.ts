@@ -18,14 +18,15 @@ import {
   characterToysCollectionSummaryResponseSchema,
   characterTransmogCollectionSummaryResponseSchema,
 } from '../../../generated/schemas/wow';
+import { requestWithRandomWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 
 describe('wow character-collections integration', async () => {
   const client = await getIntegrationTestClient();
-  const realm = 'laughing-skull';
-  const character = 'putro';
   test('validates collections indices', async ({ expect }) => {
-    const index = await client.sendRequest(characterCollectionsIndex(realm, character));
+    const { response: index } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterCollectionsIndex(realm, name)),
+    );
     const parsedIndex = characterCollectionsIndexResponseSchema.safeParse(index);
     if (!parsedIndex.success) {
       console.error('Character collections index validation failed:', prettifyError(parsedIndex.error));
@@ -34,7 +35,9 @@ describe('wow character-collections integration', async () => {
   });
 
   test('validates decor collection summary', async ({ expect }) => {
-    const decor = await client.sendRequest(characterCollectionDecor(realm, character));
+    const { response: decor } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterCollectionDecor(realm, name)),
+    );
     const parsedDecor = characterCollectionDecorResponseSchema.safeParse(decor);
     if (!parsedDecor.success) {
       console.error('Character decor collection validation failed:', prettifyError(parsedDecor.error));
@@ -43,7 +46,9 @@ describe('wow character-collections integration', async () => {
   });
 
   test('validates heirlooms collection summary', async ({ expect }) => {
-    const heirlooms = await client.sendRequest(characterHeirloomsCollectionSummary(realm, character));
+    const { response: heirlooms } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterHeirloomsCollectionSummary(realm, name)),
+    );
     const parsedHeirlooms = characterHeirloomsCollectionSummaryResponseSchema.safeParse(heirlooms);
     if (!parsedHeirlooms.success) {
       console.error('Character heirlooms collection validation failed:', prettifyError(parsedHeirlooms.error));
@@ -52,7 +57,9 @@ describe('wow character-collections integration', async () => {
   });
 
   test('validates mounts collection summary', async ({ expect }) => {
-    const mounts = await client.sendRequest(characterMountsCollectionSummary(realm, character));
+    const { response: mounts } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterMountsCollectionSummary(realm, name)),
+    );
     const parsedMounts = characterMountsCollectionSummaryResponseSchema.safeParse(mounts);
     if (!parsedMounts.success) {
       console.error('Character mounts collection validation failed:', prettifyError(parsedMounts.error));
@@ -61,7 +68,9 @@ describe('wow character-collections integration', async () => {
   });
 
   test('validates pets collection summary', async ({ expect }) => {
-    const pets = await client.sendRequest(characterPetsCollectionSummary(realm, character));
+    const { response: pets } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterPetsCollectionSummary(realm, name)),
+    );
     const parsedPets = characterPetsCollectionSummaryResponseSchema.safeParse(pets);
     if (!parsedPets.success) {
       console.error('Character pets collection validation failed:', prettifyError(parsedPets.error));
@@ -70,7 +79,9 @@ describe('wow character-collections integration', async () => {
   });
 
   test('validates toys collection summary', async ({ expect }) => {
-    const toys = await client.sendRequest(characterToysCollectionSummary(realm, character));
+    const { response: toys } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterToysCollectionSummary(realm, name)),
+    );
     const parsedToys = characterToysCollectionSummaryResponseSchema.safeParse(toys);
     if (!parsedToys.success) {
       console.error('Character toys collection validation failed:', prettifyError(parsedToys.error));
@@ -79,7 +90,9 @@ describe('wow character-collections integration', async () => {
   });
 
   test('validates transmog collection summary', async ({ expect }) => {
-    const transmog = await client.sendRequest(characterTransmogCollectionSummary(realm, character));
+    const { response: transmog } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterTransmogCollectionSummary(realm, name)),
+    );
     const parsedTransmog = characterTransmogCollectionSummaryResponseSchema.safeParse(transmog);
     if (!parsedTransmog.success) {
       console.error('Character transmog collection validation failed:', prettifyError(parsedTransmog.error));
