@@ -56,25 +56,23 @@ import {
   characterToysCollectionSummaryResponseSchema,
   characterTransmogCollectionSummaryResponseSchema,
 } from '../../../generated/schemas/wow-forever';
+import { getRandomWowForeverCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
-
-const characterName = 'Putrofessor';
-const characterSurname = 'Putricide';
-const hunterName = 'Ba';
-const hunterSurname = 'Dut';
 
 describe('wow-forever character profile integration', async () => {
   const client = await getIntegrationTestClient();
+  const character = await getRandomWowForeverCharacter();
+  const hunter = await getRandomWowForeverCharacter(3);
 
   test('validates the character profile summary and status', async ({ expect }) => {
-    const summary = await client.sendRequest(characterProfileSummary(characterName, characterSurname));
+    const summary = await client.sendRequest(characterProfileSummary(character.name, character.surname));
     const parsedSummary = characterProfileSummaryResponseSchema.safeParse(summary);
     if (!parsedSummary.success) {
       console.error('Character profile summary validation failed:', prettifyError(parsedSummary.error));
     }
     expect(parsedSummary.success).toBe(true);
 
-    const status = await client.sendRequest(characterProfileStatus(characterName, characterSurname));
+    const status = await client.sendRequest(characterProfileStatus(character.name, character.surname));
     const parsedStatus = characterProfileStatusResponseSchema.safeParse(status);
     if (!parsedStatus.success) {
       console.error('Character profile status validation failed:', prettifyError(parsedStatus.error));
@@ -84,14 +82,14 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character achievements and statistics', async ({ expect }) => {
-    const achievements = await client.sendRequest(characterAchievementsSummary(characterName, characterSurname));
+    const achievements = await client.sendRequest(characterAchievementsSummary(character.name, character.surname));
     const parsedAchievements = characterAchievementsSummaryResponseSchema.safeParse(achievements);
     if (!parsedAchievements.success) {
       console.error('Character achievements validation failed:', prettifyError(parsedAchievements.error));
     }
     expect(parsedAchievements.success).toBe(true);
 
-    const statistics = await client.sendRequest(characterAchievementStatistics(characterName, characterSurname));
+    const statistics = await client.sendRequest(characterAchievementStatistics(character.name, character.surname));
     const parsedStatistics = characterAchievementStatisticsResponseSchema.safeParse(statistics);
     if (!parsedStatistics.success) {
       console.error('Character achievement statistics validation failed:', prettifyError(parsedStatistics.error));
@@ -100,14 +98,14 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character appearance and media', async ({ expect }) => {
-    const appearance = await client.sendRequest(characterAppearanceSummary(characterName, characterSurname));
+    const appearance = await client.sendRequest(characterAppearanceSummary(character.name, character.surname));
     const parsedAppearance = characterAppearanceResponseSchema.safeParse(appearance);
     if (!parsedAppearance.success) {
       console.error('Character appearance validation failed:', prettifyError(parsedAppearance.error));
     }
     expect(parsedAppearance.success).toBe(true);
 
-    const media = await client.sendRequest(characterMediaSummary(characterName, characterSurname));
+    const media = await client.sendRequest(characterMediaSummary(character.name, character.surname));
     const parsedMedia = characterMediaSummaryResponseSchema.safeParse(media);
     if (!parsedMedia.success) {
       console.error('Character media validation failed:', prettifyError(parsedMedia.error));
@@ -116,42 +114,42 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character collections', async ({ expect }) => {
-    const index = await client.sendRequest(characterCollectionsIndex(characterName, characterSurname));
+    const index = await client.sendRequest(characterCollectionsIndex(character.name, character.surname));
     const parsedIndex = characterCollectionsIndexResponseSchema.safeParse(index);
     if (!parsedIndex.success) {
       console.error('Character collections index validation failed:', prettifyError(parsedIndex.error));
     }
     expect(parsedIndex.success).toBe(true);
 
-    const heirlooms = await client.sendRequest(characterHeirloomsCollectionSummary(characterName, characterSurname));
+    const heirlooms = await client.sendRequest(characterHeirloomsCollectionSummary(character.name, character.surname));
     const parsedHeirlooms = characterHeirloomsCollectionSummaryResponseSchema.safeParse(heirlooms);
     if (!parsedHeirlooms.success) {
       console.error('Character heirlooms validation failed:', prettifyError(parsedHeirlooms.error));
     }
     expect(parsedHeirlooms.success).toBe(true);
 
-    const mounts = await client.sendRequest(characterMountsCollectionSummary(characterName, characterSurname));
+    const mounts = await client.sendRequest(characterMountsCollectionSummary(character.name, character.surname));
     const parsedMounts = characterMountsCollectionSummaryResponseSchema.safeParse(mounts);
     if (!parsedMounts.success) {
       console.error('Character mounts validation failed:', prettifyError(parsedMounts.error));
     }
     expect(parsedMounts.success).toBe(true);
 
-    const pets = await client.sendRequest(characterPetsCollectionSummary(characterName, characterSurname));
+    const pets = await client.sendRequest(characterPetsCollectionSummary(character.name, character.surname));
     const parsedPets = characterPetsCollectionSummaryResponseSchema.safeParse(pets);
     if (!parsedPets.success) {
       console.error('Character pets validation failed:', prettifyError(parsedPets.error));
     }
     expect(parsedPets.success).toBe(true);
 
-    const toys = await client.sendRequest(characterToysCollectionSummary(characterName, characterSurname));
+    const toys = await client.sendRequest(characterToysCollectionSummary(character.name, character.surname));
     const parsedToys = characterToysCollectionSummaryResponseSchema.safeParse(toys);
     if (!parsedToys.success) {
       console.error('Character toys validation failed:', prettifyError(parsedToys.error));
     }
     expect(parsedToys.success).toBe(true);
 
-    const transmogs = await client.sendRequest(characterTransmogCollectionSummary(characterName, characterSurname));
+    const transmogs = await client.sendRequest(characterTransmogCollectionSummary(character.name, character.surname));
     const parsedTransmogs = characterTransmogCollectionSummaryResponseSchema.safeParse(transmogs);
     if (!parsedTransmogs.success) {
       console.error('Character transmogs validation failed:', prettifyError(parsedTransmogs.error));
@@ -160,21 +158,21 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character encounters', async ({ expect }) => {
-    const encounters = await client.sendRequest(characterEncountersSummary(characterName, characterSurname));
+    const encounters = await client.sendRequest(characterEncountersSummary(character.name, character.surname));
     const parsedEncounters = characterEncountersSummaryResponseSchema.safeParse(encounters);
     if (!parsedEncounters.success) {
       console.error('Character encounters validation failed:', prettifyError(parsedEncounters.error));
     }
     expect(parsedEncounters.success).toBe(true);
 
-    const dungeons = await client.sendRequest(characterDungeons(characterName, characterSurname));
+    const dungeons = await client.sendRequest(characterDungeons(character.name, character.surname));
     const parsedDungeons = characterDungeonsResponseSchema.safeParse(dungeons);
     if (!parsedDungeons.success) {
       console.error('Character dungeons validation failed:', prettifyError(parsedDungeons.error));
     }
     expect(parsedDungeons.success).toBe(true);
 
-    const raids = await client.sendRequest(characterRaids(characterName, characterSurname));
+    const raids = await client.sendRequest(characterRaids(character.name, character.surname));
     const parsedRaids = characterRaidsResponseSchema.safeParse(raids);
     if (!parsedRaids.success) {
       console.error('Character raids validation failed:', prettifyError(parsedRaids.error));
@@ -183,14 +181,14 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character equipment and statistics', async ({ expect }) => {
-    const equipment = await client.sendRequest(characterEquipmentSummary(characterName, characterSurname));
+    const equipment = await client.sendRequest(characterEquipmentSummary(character.name, character.surname));
     const parsedEquipment = characterEquipmentSummaryResponseSchema.safeParse(equipment);
     if (!parsedEquipment.success) {
       console.error('Character equipment validation failed:', prettifyError(parsedEquipment.error));
     }
     expect(parsedEquipment.success).toBe(true);
 
-    const statistics = await client.sendRequest(characterStatisticsSummary(characterName, characterSurname));
+    const statistics = await client.sendRequest(characterStatisticsSummary(character.name, character.surname));
     const parsedStatistics = characterStatisticsSummaryResponseSchema.safeParse(statistics);
     if (!parsedStatistics.success) {
       console.error('Character statistics validation failed:', prettifyError(parsedStatistics.error));
@@ -199,7 +197,7 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the hunter pets of a hunter character', async ({ expect }) => {
-    const summary = await client.sendRequest(characterProfileSummary(hunterName, hunterSurname));
+    const summary = await client.sendRequest(characterProfileSummary(hunter.name, hunter.surname));
     const parsedSummary = characterProfileSummaryResponseSchema.safeParse(summary);
     if (!parsedSummary.success) {
       console.error('Hunter profile summary validation failed:', prettifyError(parsedSummary.error));
@@ -207,7 +205,7 @@ describe('wow-forever character profile integration', async () => {
     expect(parsedSummary.success).toBe(true);
     expect(parsedSummary.data?.hunter_pets).toBeDefined();
 
-    const hunterPets = await client.sendRequest(characterHunterPetsSummary(hunterName, hunterSurname));
+    const hunterPets = await client.sendRequest(characterHunterPetsSummary(hunter.name, hunter.surname));
     const parsedHunterPets = characterHunterPetsSummaryResponseSchema.safeParse(hunterPets);
     if (!parsedHunterPets.success) {
       console.error('Character hunter pets validation failed:', prettifyError(parsedHunterPets.error));
@@ -216,21 +214,21 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character mythic keystone profile, professions and PvP summary', async ({ expect }) => {
-    const keystone = await client.sendRequest(characterMythicKeystoneProfileIndex(characterName, characterSurname));
+    const keystone = await client.sendRequest(characterMythicKeystoneProfileIndex(character.name, character.surname));
     const parsedKeystone = characterMythicKeystoneProfileIndexResponseSchema.safeParse(keystone);
     if (!parsedKeystone.success) {
       console.error('Character mythic keystone profile validation failed:', prettifyError(parsedKeystone.error));
     }
     expect(parsedKeystone.success).toBe(true);
 
-    const professions = await client.sendRequest(characterProfessionsSummary(characterName, characterSurname));
+    const professions = await client.sendRequest(characterProfessionsSummary(character.name, character.surname));
     const parsedProfessions = characterProfessionsSummaryResponseSchema.safeParse(professions);
     if (!parsedProfessions.success) {
       console.error('Character professions validation failed:', prettifyError(parsedProfessions.error));
     }
     expect(parsedProfessions.success).toBe(true);
 
-    const pvp = await client.sendRequest(characterPvpSummary(characterName, characterSurname));
+    const pvp = await client.sendRequest(characterPvpSummary(character.name, character.surname));
     const parsedPvp = characterPvpSummaryResponseSchema.safeParse(pvp);
     if (!parsedPvp.success) {
       console.error('Character PvP summary validation failed:', prettifyError(parsedPvp.error));
@@ -239,14 +237,14 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character quests', async ({ expect }) => {
-    const quests = await client.sendRequest(characterQuests(characterName, characterSurname));
+    const quests = await client.sendRequest(characterQuests(character.name, character.surname));
     const parsedQuests = characterQuestsResponseSchema.safeParse(quests);
     if (!parsedQuests.success) {
       console.error('Character quests validation failed:', prettifyError(parsedQuests.error));
     }
     expect(parsedQuests.success).toBe(true);
 
-    const completed = await client.sendRequest(characterCompletedQuests(characterName, characterSurname));
+    const completed = await client.sendRequest(characterCompletedQuests(character.name, character.surname));
     const parsedCompleted = characterCompletedQuestsResponseSchema.safeParse(completed);
     if (!parsedCompleted.success) {
       console.error('Character completed quests validation failed:', prettifyError(parsedCompleted.error));
@@ -255,21 +253,23 @@ describe('wow-forever character profile integration', async () => {
   });
 
   test('validates the character reputations, specializations and titles', async ({ expect }) => {
-    const reputations = await client.sendRequest(characterReputationsSummary(characterName, characterSurname));
+    const reputations = await client.sendRequest(characterReputationsSummary(character.name, character.surname));
     const parsedReputations = characterReputationsSummaryResponseSchema.safeParse(reputations);
     if (!parsedReputations.success) {
       console.error('Character reputations validation failed:', prettifyError(parsedReputations.error));
     }
     expect(parsedReputations.success).toBe(true);
 
-    const specializations = await client.sendRequest(characterSpecializationsSummary(characterName, characterSurname));
+    const specializations = await client.sendRequest(
+      characterSpecializationsSummary(character.name, character.surname),
+    );
     const parsedSpecializations = characterSpecializationsSummaryResponseSchema.safeParse(specializations);
     if (!parsedSpecializations.success) {
       console.error('Character specializations validation failed:', prettifyError(parsedSpecializations.error));
     }
     expect(parsedSpecializations.success).toBe(true);
 
-    const titles = await client.sendRequest(characterTitlesSummary(characterName, characterSurname));
+    const titles = await client.sendRequest(characterTitlesSummary(character.name, character.surname));
     const parsedTitles = characterTitlesSummaryResponseSchema.safeParse(titles);
     if (!parsedTitles.success) {
       console.error('Character titles validation failed:', prettifyError(parsedTitles.error));
