@@ -112,8 +112,33 @@ const playableClassesSchema = z.strictObject({
 });
 
 const requirementsSchema = z.strictObject({
-  level: displayStringValueSchema,
+  faction: z
+    .strictObject({
+      display_string: z.string(),
+      value: nameTypeSchema,
+    })
+    .optional(),
+  level: z
+    .strictObject({
+      display_string: z.string(),
+      value: z.number().optional(),
+    })
+    .optional(),
   playable_classes: playableClassesSchema.optional(),
+  playable_races: playableClassesSchema.optional(),
+  reputation: z
+    .strictObject({
+      display_string: z.string(),
+      faction: nameIdKeySchema,
+      min_reputation_level: z.number(),
+    })
+    .optional(),
+});
+
+const itemUpgradesSchema = z.strictObject({
+  display_string: z.string(),
+  max_value: z.number(),
+  value: z.number(),
 });
 
 const setSchema = z.strictObject({
@@ -127,7 +152,7 @@ const equippedItemSchema = z.strictObject({
   armor: armorSchema.optional(),
   binding: nameTypeSchema,
   bonus_list: z.array(z.number()).optional(),
-  context: z.number(),
+  context: z.number().optional(),
   description: z.string().optional(),
   durability: displayStringValueSchema.optional(),
   enchantments: z.array(enchantmentSchema).optional(),
@@ -148,12 +173,15 @@ const equippedItemSchema = z.strictObject({
   requirements: requirementsSchema.optional(),
   sell_price: sellPriceSchema.optional(),
   set: setSchema.optional(),
+  shield_block: armorSchema.optional(),
   slot: nameTypeSchema,
   sockets: z.array(socketSchema).optional(),
   spells: z.array(spellSchema).optional(),
   stats: z.array(statSchema).optional(),
+  timewalker_level: z.number().optional(),
   transmog: transmogSchema.optional(),
   unique_equipped: z.string().optional(),
+  upgrades: itemUpgradesSchema.optional(),
   weapon: weaponSchema.optional(),
 });
 

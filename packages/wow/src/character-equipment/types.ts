@@ -52,7 +52,7 @@ interface EquippedItem {
   armor?: Armor;
   binding: NameType;
   bonus_list?: Array<number>;
-  context: number;
+  context?: number;
   description?: string;
   durability?: DisplayStringValue;
   enchantments?: Array<Enchantment>;
@@ -73,18 +73,32 @@ interface EquippedItem {
   requirements?: Requirements;
   sell_price?: SellPrice;
   set?: Set;
+  shield_block?: Armor;
   slot: NameType;
   sockets?: Array<Socket>;
   spells?: Array<Spell>;
   stats?: Array<Stat>;
+  timewalker_level?: number;
   transmog?: Transmog;
   unique_equipped?: string;
+  upgrades?: ItemUpgrades;
   weapon?: Weapon;
+}
+
+interface FactionRequirement {
+  display_string: string;
+  value: NameType;
 }
 
 interface ItemElement {
   is_equipped?: boolean;
   item: NameIdKey;
+}
+
+interface ItemUpgrades {
+  display_string: string;
+  max_value: number;
+  value: number;
 }
 
 interface ModifiedCraftingStat extends NameId, NameType {}
@@ -99,9 +113,23 @@ interface PlayableClasses {
   links: Array<NameIdKey>;
 }
 
+interface ReputationRequirement {
+  display_string: string;
+  faction: NameIdKey;
+  min_reputation_level: number;
+}
+
 interface Requirements {
-  level: DisplayStringValue;
+  faction?: FactionRequirement;
+  level?: RequirementsLevel;
   playable_classes?: PlayableClasses;
+  playable_races?: PlayableClasses;
+  reputation?: ReputationRequirement;
+}
+
+interface RequirementsLevel {
+  display_string: string;
+  value?: number;
 }
 
 interface SellPrice {
