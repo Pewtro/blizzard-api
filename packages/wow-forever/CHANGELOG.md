@@ -1,5 +1,17 @@
 # @blizzard-api/wow-forever
 
+## 0.4.0
+
+### Minor Changes
+
+- 306059b: Add pvp_map_statistics to character pvp summary
+
+### Patch Changes
+
+- 36f1ce8: Mark character appearance guild crest RGBA values as optional.
+- a091263: Mark character profession specialization data as optional.
+- 4d2e5bf: Mark variable character equipment fields as optional.
+
 ## 0.3.12
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # @blizzard-api/wow
 
+## 4.3.1
+
+### Patch Changes
+
+- 17906f8: Mark variable character equipment requirements and item metadata as optional.
+- aa31ca5: Accept the optional legacy flag on character equipment sets.
+- 5ac443b: Mark character appearance customization names and guild crest RGBA values as optional.
+- 4a16f53: Allow partial specialization references in character profession responses.
+- d1286ce: Mark active hero talent fields optional and spell power costs nullable.
+- 36ea4f2: Mark character soulbind traits and conduit sockets as optional.
+- 780f7cd: Mark dungeon and raid expansion data as optional for character encounter responses.
+- 93768cf: Mark character profession data as optional when the API omits it.
+- 1097594: Mark auctions as optional
+
 ## 4.3.0
 
 ### Minor Changes
