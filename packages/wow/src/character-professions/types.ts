@@ -1,4 +1,4 @@
-import type { Character, NameId, NameIdKey, ResponseBase } from '@blizzard-api/core';
+import type { Character, Href, NameId, NameIdKey, ResponseBase } from '@blizzard-api/core';
 
 export interface CharacterProfessionsSummaryResponse extends ResponseBase {
   character: Character;
@@ -8,8 +8,14 @@ export interface CharacterProfessionsSummaryResponse extends ResponseBase {
 
 interface Primary {
   profession: NameIdKey;
-  specialization?: NameIdKey;
+  specialization?: PrimarySpecialization;
   tiers: Array<Tier>;
+}
+
+interface PrimarySpecialization {
+  id?: number;
+  key?: Href;
+  name?: string;
 }
 
 interface Secondary {
