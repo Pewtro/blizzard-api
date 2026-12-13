@@ -44,7 +44,7 @@ const effectSchema = z.strictObject({
 
 const enchantmentSlotSchema = z.strictObject({
   id: z.number(),
-  type: z.string(),
+  type: z.string().optional(),
 });
 
 const armorSchema = z.strictObject({
@@ -98,9 +98,9 @@ const transmogSchema = z.strictObject({
 });
 
 const weaponSchema = z.strictObject({
-  attack_speed: displayStringValueSchema,
+  attack_speed: displayStringValueSchema.optional(),
   damage: damageSchema,
-  dps: displayStringValueSchema,
+  dps: displayStringValueSchema.optional(),
 });
 
 const itemElementSchema = z.strictObject({
@@ -152,10 +152,11 @@ const equippedItemSchema = z.strictObject({
   name: z.string().nullable(),
   name_description: nameDescriptionSchema.optional(),
   quality: nameTypeSchema,
-  quantity: z.number(),
+  quantity: z.number().optional(),
   requirements: requirementsSchema.optional(),
   sell_price: sellPriceSchema.optional(),
   set: setSchema.optional(),
+  shield_block: armorSchema.optional(),
   slot: nameTypeSchema,
   sockets: z.array(socketSchema).optional(),
   spells: z.array(spellSchema).optional(),

@@ -59,7 +59,7 @@ interface Enchantment {
 
 interface EnchantmentSlot {
   id: number;
-  type: string;
+  type?: string;
 }
 
 interface EquippedItem {
@@ -82,10 +82,11 @@ interface EquippedItem {
   name: null | string;
   name_description?: NameDescription;
   quality: NameType;
-  quantity: number;
+  quantity?: number;
   requirements?: Requirements;
   sell_price?: SellPrice;
   set?: Set;
+  shield_block?: Armor;
   slot: NameType;
   sockets?: Array<Socket>;
   spells?: Array<Spell>;
@@ -168,7 +169,7 @@ interface Transmog {
 }
 
 interface Weapon {
-  attack_speed: DisplayStringValue;
+  attack_speed?: DisplayStringValue;
   damage: Damage;
-  dps: DisplayStringValue;
+  dps?: DisplayStringValue;
 }
