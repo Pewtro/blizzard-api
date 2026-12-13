@@ -2,14 +2,15 @@ import { characterProfessionsSummary } from '@blizzard-api/wow/character-profess
 import { describe, test } from 'vitest';
 import { prettifyError } from 'zod';
 import { characterProfessionsSummaryResponseSchema } from '../../../generated/schemas/wow';
+import { requestWithRandomWowCharacter } from '../utils/characters';
 import { getIntegrationTestClient } from '../utils/client';
 
 describe('wow character-professions integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character professions', async ({ expect }) => {
-    const realm = 'laughing-skull';
-    const character = 'putro';
-    const resp = await client.sendRequest(characterProfessionsSummary(realm, character));
+    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
+      client.sendRequest(characterProfessionsSummary(realm, name)),
+    );
     const parsed = characterProfessionsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
       console.error('Character professions validation failed:', prettifyError(parsed.error));

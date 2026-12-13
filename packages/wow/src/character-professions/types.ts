@@ -2,12 +2,13 @@ import type { Character, NameId, NameIdKey, ResponseBase } from '@blizzard-api/c
 
 export interface CharacterProfessionsSummaryResponse extends ResponseBase {
   character: Character;
-  primaries: Array<Primary>;
-  secondaries: Array<Secondary>;
+  primaries?: Array<Primary>;
+  secondaries?: Array<Secondary>;
 }
 
 interface Primary {
   profession: NameIdKey;
+  specialization?: NameIdKey;
   tiers: Array<Tier>;
 }
 

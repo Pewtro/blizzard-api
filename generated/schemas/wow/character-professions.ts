@@ -18,11 +18,12 @@ const secondarySchema = z.strictObject({
 
 const primarySchema = z.strictObject({
   profession: nameIdKeySchema,
+  specialization: nameIdKeySchema.optional(),
   tiers: z.array(tierSchema),
 });
 
 export const characterProfessionsSummaryResponseSchema = responseBaseSchema.extend({
   character: characterSchema,
-  primaries: z.array(primarySchema),
-  secondaries: z.array(secondarySchema),
+  primaries: z.array(primarySchema).optional(),
+  secondaries: z.array(secondarySchema).optional(),
 });
