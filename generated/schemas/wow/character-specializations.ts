@@ -6,7 +6,7 @@ const spellTooltipSchema = z.strictObject({
   cast_time: z.string().optional(),
   cooldown: z.string().optional(),
   description: z.string().optional(),
-  power_cost: z.string().optional(),
+  power_cost: z.string().optional().nullable(),
   range: z.string().optional(),
   spell: keyBaseSchema.and(
     z.strictObject({
@@ -46,8 +46,8 @@ const loadoutSchema = z.strictObject({
     }),
   ),
   selected_class_talents: z.array(selectedTalentSchema),
-  selected_hero_talent_tree: nameIdKeySchema,
-  selected_hero_talents: z.array(selectedTalentSchema),
+  selected_hero_talent_tree: nameIdKeySchema.optional(),
+  selected_hero_talents: z.array(selectedTalentSchema).optional(),
   selected_spec_talent_tree: keyBaseSchema.and(
     z.strictObject({
       name: z.string(),
@@ -65,7 +65,7 @@ const specializationSchema = z.strictObject({
 });
 
 export const characterSpecializationsSummaryResponseSchema = responseBaseSchema.extend({
-  active_hero_talent_tree: nameIdKeySchema,
+  active_hero_talent_tree: nameIdKeySchema.optional(),
   active_specialization: nameIdKeySchema,
   character: characterSchema,
   specializations: z.array(specializationSchema),
