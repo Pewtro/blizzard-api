@@ -44,6 +44,7 @@ export const characterProfileSummaryResponseSchema = responseBaseSchema.extend({
   pvp_summary: hrefSchema,
   race: nullishNameIdKeySchema,
   realm: realmSchema,
+  reputations: hrefSchema.optional(),
   specializations: hrefSchema,
   statistics: hrefSchema,
   titles: hrefSchema,

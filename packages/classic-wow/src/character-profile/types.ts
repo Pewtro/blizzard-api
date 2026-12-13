@@ -29,6 +29,7 @@ export interface CharacterProfileSummaryResponse extends ResponseBase {
   pvp_summary: Href;
   race: NullishNameIdKey;
   realm: Realm;
+  reputations?: Href;
   specializations: Href;
   statistics: Href;
   titles: Href;
