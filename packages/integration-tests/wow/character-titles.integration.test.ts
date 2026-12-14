@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character-titles integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character titles', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterTitlesSummary(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterTitlesSummary(characterRealm, characterName)),
     );
     const parsed = characterTitlesSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character titles validation failed:', prettifyError(parsed.error));
+      console.error('Character titles validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

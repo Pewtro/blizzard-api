@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character-appearance integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character appearance', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterAppearanceSummary(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterAppearanceSummary(characterRealm, characterName)),
     );
     const parsed = characterAppearanceResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character appearance validation failed:', prettifyError(parsed.error));
+      console.error('Character appearance validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

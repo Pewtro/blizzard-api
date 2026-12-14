@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character-specializations integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character specializations', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterSpecializationsSummary(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterSpecializationsSummary(characterRealm, characterName)),
     );
     const parsed = characterSpecializationsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character specializations validation failed:', prettifyError(parsed.error));
+      console.error('Character specializations validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

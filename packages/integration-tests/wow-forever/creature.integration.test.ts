@@ -35,14 +35,15 @@ describe('wow-forever creature integration', async () => {
     expect(parsedTypeIndex.success).toBe(true);
 
     const typeResponses = await Promise.all(
-      getRandomSample(parsedTypeIndex.data?.creature_types, 5).map((typeEntry) =>
-        client.sendRequest(creatureType(typeEntry.id)),
-      ),
+      getRandomSample(parsedTypeIndex.data?.creature_types, 5).map(async (typeEntry) => ({
+        id: typeEntry.id,
+        response: await client.sendRequest(creatureType(typeEntry.id)),
+      })),
     );
-    for (const typeResponse of typeResponses) {
-      const parsedType = creatureTypeResponseSchema.safeParse(typeResponse);
+    for (const { id, response } of typeResponses) {
+      const parsedType = creatureTypeResponseSchema.safeParse(response);
       if (!parsedType.success) {
-        console.error('Creature type validation failed for id', typeResponse?.id, prettifyError(parsedType.error));
+        console.error('Creature type validation failed for id', id, prettifyError(parsedType.error));
       }
       expect(parsedType.success).toBe(true);
     }
@@ -112,7 +113,11 @@ describe('wow-forever creature integration', async () => {
     const displayMedia = await client.sendRequest(creatureDisplayMedia(creatureDisplayId));
     const parsedDisplayMedia = creatureDisplayMediaResponseSchema.safeParse(displayMedia);
     if (!parsedDisplayMedia.success) {
-      console.error('Creature display media validation failed:', prettifyError(parsedDisplayMedia.error));
+      console.error(
+        'Creature display media validation failed for id',
+        creatureDisplayId,
+        prettifyError(parsedDisplayMedia.error),
+      );
     }
     expect(parsedDisplayMedia.success).toBe(true);
   });

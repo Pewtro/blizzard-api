@@ -26,7 +26,11 @@ describe('hs card-backs integration', async () => {
     const cardBackResponse = await client.sendRequest(hs.fetchOneCardBack(extractedCardBackSlug!, 'en_GB'));
     const parsedCardBackResponse = singleCardBackSearchResponseSchema.safeParse(cardBackResponse);
     if (!parsedCardBackResponse.success) {
-      console.error('Single card back response validation failed:', prettifyError(parsedCardBackResponse.error));
+      console.error(
+        'Single card back response validation failed for',
+        extractedCardBackSlug,
+        prettifyError(parsedCardBackResponse.error),
+      );
     }
     expect(parsedCardBackResponse.success).toBe(true);
   });

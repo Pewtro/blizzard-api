@@ -26,7 +26,7 @@ describe('wow connected realm integration', async () => {
     const realmResp = await client.sendRequest(connectedRealm(Number.parseInt(id)));
     const realmParsed = connectedRealmResponseSchema.safeParse(realmResp);
     if (!realmParsed.success) {
-      console.error('Connected realm by ID validation failed:', prettifyError(realmParsed.error));
+      console.error('Connected realm by ID validation failed for', id, prettifyError(realmParsed.error));
     }
     expect(realmParsed.success).toBe(true);
   });

@@ -9,14 +9,19 @@ describe('classic-wow character hunter pets integration', async () => {
   const client = await getIntegrationTestClient();
 
   test('fetches hunter pets summary for a character', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomClassicWowCharacter(
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomClassicWowCharacter(
       'profile-classic',
-      ({ name, realm }) => client.sendRequest(characterHunterPetsSummary('profile-classic', realm, name)),
+      ({ name: characterName, realm: characterRealm }) =>
+        client.sendRequest(characterHunterPetsSummary('profile-classic', characterRealm, characterName)),
       3,
     );
     const parsed = characterHunterPetsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character hunter pets summary validation failed:', prettifyError(parsed.error));
+      console.error('Character hunter pets summary validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

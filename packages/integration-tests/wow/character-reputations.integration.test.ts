@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character-reputations integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character reputations', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterReputationsSummary(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterReputationsSummary(characterRealm, characterName)),
     );
     const parsed = characterReputationsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character reputations validation failed:', prettifyError(parsed.error));
+      console.error('Character reputations validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

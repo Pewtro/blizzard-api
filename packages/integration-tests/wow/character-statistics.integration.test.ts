@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character statistics integration', async () => {
   const client = await getIntegrationTestClient();
   test('fetches statistics summary for a character', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterStatisticsSummary(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterStatisticsSummary(characterRealm, characterName)),
     );
     const parsed = characterStatisticsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character statistics summary validation failed:', prettifyError(parsed.error));
+      console.error('Character statistics summary validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

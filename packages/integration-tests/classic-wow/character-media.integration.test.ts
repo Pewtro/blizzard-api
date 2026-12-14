@@ -8,12 +8,18 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('classic-wow character media integration', async () => {
   const client = await getIntegrationTestClient();
   test('fetches media summary for a character', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomClassicWowCharacter('profile-classic', ({ name, realm }) =>
-      client.sendRequest(characterMediaSummary('profile-classic', realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomClassicWowCharacter(
+      'profile-classic',
+      ({ name: characterName, realm: characterRealm }) =>
+        client.sendRequest(characterMediaSummary('profile-classic', characterRealm, characterName)),
     );
     const parsed = characterMediaSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character media summary validation failed:', prettifyError(parsed.error));
+      console.error('Character media summary validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

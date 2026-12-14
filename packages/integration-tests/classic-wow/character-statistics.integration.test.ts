@@ -9,23 +9,35 @@ describe('classic-wow character statistics integration', async () => {
   const client = await getIntegrationTestClient();
 
   test('fetches statistics summary for a character', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomClassicWowCharacter('profile-classic', ({ name, realm }) =>
-      client.sendRequest(characterStatisticsSummary('profile-classic', realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomClassicWowCharacter(
+      'profile-classic',
+      ({ name: characterName, realm: characterRealm }) =>
+        client.sendRequest(characterStatisticsSummary('profile-classic', characterRealm, characterName)),
     );
     const parsed = characterStatisticsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character statistics summary validation failed:', prettifyError(parsed.error));
+      console.error('Character statistics summary validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });
 
   test('fetches statistics summary for a character on classic anniversary', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomClassicWowCharacter('profile-classicann', ({ name, realm }) =>
-      client.sendRequest(characterStatisticsSummary('profile-classicann', realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomClassicWowCharacter(
+      'profile-classicann',
+      ({ name: characterName, realm: characterRealm }) =>
+        client.sendRequest(characterStatisticsSummary('profile-classicann', characterRealm, characterName)),
     );
     const parsed = characterStatisticsSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character statistics summary validation failed:', prettifyError(parsed.error));
+      console.error('Character statistics summary validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

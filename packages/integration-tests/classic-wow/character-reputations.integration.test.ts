@@ -9,12 +9,14 @@ describe('classic-wow character-reputations integration', async () => {
   const client = await getIntegrationTestClient();
 
   test('validates character reputations for a random anniversary character', async ({ expect }) => {
-    const { response } = await requestWithRandomClassicWowCharacter('profile-classicann', ({ name, realm }) =>
-      client.sendRequest(characterReputationsSummary('profile-classicann', realm, name)),
+    const { name, realm, response } = await requestWithRandomClassicWowCharacter(
+      'profile-classicann',
+      ({ name: characterName, realm: characterRealm }) =>
+        client.sendRequest(characterReputationsSummary('profile-classicann', characterRealm, characterName)),
     );
     const parsed = characterReputationsSummaryResponseSchema.safeParse(response);
     if (!parsed.success) {
-      console.error('Classic character reputations validation failed:', prettifyError(parsed.error));
+      console.error('Classic character reputations validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

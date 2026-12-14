@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character-soulbinds integration', async () => {
   const client = await getIntegrationTestClient();
   test('validates character soulbinds', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterSoulbinds(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterSoulbinds(characterRealm, characterName)),
     );
     const parsed = characterSoulbindsResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character soulbinds validation failed:', prettifyError(parsed.error));
+      console.error('Character soulbinds validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

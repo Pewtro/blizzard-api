@@ -26,7 +26,7 @@ describe('wow-forever region integration', async () => {
     const response = await client.sendRequest(region(regionId));
     const parsedRegion = regionResponseSchema.safeParse(response);
     if (!parsedRegion.success) {
-      console.error('Region validation failed:', prettifyError(parsedRegion.error));
+      console.error('Region validation failed for id', regionId, 'from', href, prettifyError(parsedRegion.error));
     }
     expect(parsedRegion.success).toBe(true);
     if (parsedRegion.success) {

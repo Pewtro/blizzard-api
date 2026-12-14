@@ -22,27 +22,29 @@ describe('classic-wow playable class integration', async () => {
       }
       expect(parsedIndices.success).toBe(true);
 
-      const classRequests = [];
-      const mediaRequests = [];
       const classIndices = getRandomSample(indices?.classes, 5);
-      for (const playerClass of classIndices) {
-        classRequests.push(client.sendRequest(playableClass(namespace, playerClass.id)));
-        mediaRequests.push(client.sendRequest(playableClassMedia(namespace, playerClass.id)));
-      }
+      const classRequests = classIndices.map(async (playerClass) => ({
+        id: playerClass.id,
+        response: await client.sendRequest(playableClass(namespace, playerClass.id)),
+      }));
+      const mediaRequests = classIndices.map(async (playerClass) => ({
+        id: playerClass.id,
+        response: await client.sendRequest(playableClassMedia(namespace, playerClass.id)),
+      }));
       const responses = await Promise.all(classRequests);
-      for (const resp of responses) {
-        const parsed = playableClassResponseSchema.safeParse(resp);
+      for (const { id, response } of responses) {
+        const parsed = playableClassResponseSchema.safeParse(response);
         if (!parsed.success) {
-          console.error('Playable class validation failed:', prettifyError(parsed.error));
+          console.error('Playable class validation failed for', namespace, id, prettifyError(parsed.error));
         }
         expect(parsed.success).toBe(true);
       }
       const mediaResponses = await Promise.all(mediaRequests);
-      for (const mediaResp of mediaResponses) {
-        const mediaParsed = playableClassMediaResponseSchema.safeParse(mediaResp);
+      for (const { id, response } of mediaResponses) {
+        const mediaParsed = playableClassMediaResponseSchema.safeParse(response);
 
         if (!mediaParsed.success) {
-          console.error('Playable class media validation failed:', prettifyError(mediaParsed.error));
+          console.error('Playable class media validation failed for', namespace, id, prettifyError(mediaParsed.error));
         }
         expect(mediaParsed.success).toBe(true);
       }

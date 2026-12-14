@@ -48,7 +48,7 @@ describe('wow creature integration', async () => {
     const resp = await client.sendRequest(creature(creatureEntry.data.id));
     const parsed = creatureResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Creature detail validation failed:', prettifyError(parsed.error));
+      console.error('Creature detail validation failed for id', creatureEntry.data.id, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
 

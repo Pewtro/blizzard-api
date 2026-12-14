@@ -20,7 +20,7 @@ describe('wow power type integration', async () => {
     const type = await client.sendRequest(powerType(powerTypeEntry!.id));
     const parsedType = powerTypeResponseSchema.safeParse(type);
     if (!parsedType.success) {
-      console.error('Power type detail validation failed:', prettifyError(parsedType.error));
+      console.error('Power type detail validation failed for id', powerTypeEntry!.id, prettifyError(parsedType.error));
     }
     expect(parsedType.success).toBe(true);
   });

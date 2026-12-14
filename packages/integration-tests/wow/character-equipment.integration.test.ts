@@ -8,12 +8,16 @@ import { getIntegrationTestClient } from '../utils/client';
 describe('wow character equipment integration', async () => {
   const client = await getIntegrationTestClient();
   test('fetches equipment summary for a character', async ({ expect }) => {
-    const { response: resp } = await requestWithRandomWowCharacter(({ name, realm }) =>
-      client.sendRequest(characterEquipmentSummary(realm, name)),
+    const {
+      name,
+      realm,
+      response: resp,
+    } = await requestWithRandomWowCharacter(({ name: characterName, realm: characterRealm }) =>
+      client.sendRequest(characterEquipmentSummary(characterRealm, characterName)),
     );
     const parsed = characterEquipmentSummaryResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Character equipment summary validation failed:', prettifyError(parsed.error));
+      console.error('Character equipment summary validation failed for', realm, name, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
   });

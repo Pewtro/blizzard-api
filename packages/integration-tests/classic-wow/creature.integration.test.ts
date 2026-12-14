@@ -50,7 +50,7 @@ describe('classic-wow creature integration', async () => {
     const resp = await client.sendRequest(creature(namespace, creatureEntry.data.id));
     const parsed = creatureResponseSchema.safeParse(resp);
     if (!parsed.success) {
-      console.error('Creature validation failed', prettifyError(parsed.error));
+      console.error('Creature validation failed for', namespace, creatureEntry.data.id, prettifyError(parsed.error));
     }
     expect(parsed.success).toBe(true);
 
@@ -59,7 +59,12 @@ describe('classic-wow creature integration', async () => {
     const respMedia = await client.sendRequest(creatureDisplayMedia(namespace, creatureDisplayId));
     const parsedMedia = creatureDisplayMediaResponseSchema.safeParse(respMedia);
     if (!parsedMedia.success) {
-      console.error('Creature display media validation failed', prettifyError(parsedMedia.error));
+      console.error(
+        'Creature display media validation failed for',
+        namespace,
+        creatureDisplayId,
+        prettifyError(parsedMedia.error),
+      );
     }
     expect(parsedMedia.success).toBe(true);
   });

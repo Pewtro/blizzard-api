@@ -51,7 +51,10 @@ describe('wow character-profile integration', async () => {
     const status = await client.sendRequest(characterProfileStatus(character.realm, character.name));
     const parsedStatus = characterProfileStatusResponseSchema.safeParse(status);
     if (!parsedStatus.success) {
-      console.error('Character profile status validation failed:', prettifyError(parsedStatus.error));
+      console.error(
+        `Character profile status validation failed for ${character.realm}/${character.name}:`,
+        prettifyError(parsedStatus.error),
+      );
     }
     expect(parsedStatus.success).toBe(true);
   });
