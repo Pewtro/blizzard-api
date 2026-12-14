@@ -51,6 +51,7 @@ interface Effect {
 }
 
 interface Enchantment {
+  charges?: number;
   display_string: null | string;
   enchantment_id: number;
   enchantment_slot: EnchantmentSlot;
@@ -75,6 +76,7 @@ interface EquippedItem {
   item: IdKey;
   item_class: NameIdKey;
   item_subclass: NameIdKey;
+  level?: DisplayStringValue;
   limit_category?: string;
   media: IdKey;
   modified_appearance_id?: number;
@@ -98,7 +100,7 @@ interface EquippedItem {
 
 interface ItemElement {
   is_equipped?: boolean;
-  item: NameIdKey;
+  item: NullishNameIdKey;
 }
 
 interface ModifiedCraftingStat extends NameId, NameType {}
@@ -127,7 +129,7 @@ interface SellPrice {
 interface Set {
   display_string: string;
   effects: Array<Effect>;
-  item_set: NameIdKey;
+  item_set: NullishNameIdKey;
   items: Array<ItemElement>;
 }
 
@@ -155,16 +157,17 @@ interface Spell {
 interface Stat {
   display: NameDescription;
   is_equip_bonus?: boolean;
+  is_hidden?: boolean;
   is_negated?: boolean;
-  type: NullishNameType;
-  value: number;
+  type?: NullishNameType;
+  value?: number;
 }
 
 interface Transmog {
   display_string: string;
-  item: NameIdKey;
+  item: NullishNameIdKey;
   item_modified_appearance_id: number;
-  second_item?: NameIdKey;
+  second_item?: NullishNameIdKey;
   second_item_modified_appearance_id?: number;
 }
 

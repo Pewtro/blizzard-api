@@ -53,6 +53,7 @@ const armorSchema = z.strictObject({
 });
 
 const enchantmentSchema = z.strictObject({
+  charges: z.number().optional(),
   display_string: z.string().nullable(),
   enchantment_id: z.number(),
   enchantment_slot: enchantmentSlotSchema,
@@ -84,16 +85,17 @@ const spellSchema = z.strictObject({
 const statSchema = z.strictObject({
   display: nameDescriptionSchema,
   is_equip_bonus: z.boolean().optional(),
+  is_hidden: z.boolean().optional(),
   is_negated: z.boolean().optional(),
-  type: nullishNameTypeSchema,
-  value: z.number(),
+  type: nullishNameTypeSchema.optional(),
+  value: z.number().optional(),
 });
 
 const transmogSchema = z.strictObject({
   display_string: z.string(),
-  item: nameIdKeySchema,
+  item: nullishNameIdKeySchema,
   item_modified_appearance_id: z.number(),
-  second_item: nameIdKeySchema.optional(),
+  second_item: nullishNameIdKeySchema.optional(),
   second_item_modified_appearance_id: z.number().optional(),
 });
 
@@ -105,7 +107,7 @@ const weaponSchema = z.strictObject({
 
 const itemElementSchema = z.strictObject({
   is_equipped: z.boolean().optional(),
-  item: nameIdKeySchema,
+  item: nullishNameIdKeySchema,
 });
 
 const playableClassesSchema = z.strictObject({
@@ -122,7 +124,7 @@ const skillRequirementSchema = z.strictObject({
 const setSchema = z.strictObject({
   display_string: z.string(),
   effects: z.array(effectSchema),
-  item_set: nameIdKeySchema,
+  item_set: nullishNameIdKeySchema,
   items: z.array(itemElementSchema),
 });
 
@@ -145,6 +147,7 @@ const equippedItemSchema = z.strictObject({
   item: idKeySchema,
   item_class: nameIdKeySchema,
   item_subclass: nameIdKeySchema,
+  level: displayStringValueSchema.optional(),
   limit_category: z.string().optional(),
   media: idKeySchema,
   modified_appearance_id: z.number().optional(),
