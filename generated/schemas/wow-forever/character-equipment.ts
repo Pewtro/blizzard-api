@@ -115,6 +115,12 @@ const playableClassesSchema = z.strictObject({
   links: z.array(nullishNameIdKeySchema),
 });
 
+const reputationRequirementSchema = z.strictObject({
+  display_string: z.string(),
+  faction: nameIdKeySchema,
+  min_reputation_level: z.number(),
+});
+
 const skillRequirementSchema = z.strictObject({
   display_string: z.string(),
   level: z.number(),
@@ -131,6 +137,7 @@ const setSchema = z.strictObject({
 const requirementsSchema = z.strictObject({
   level: displayStringValueSchema.optional(),
   playable_classes: playableClassesSchema.optional(),
+  reputation: reputationRequirementSchema.optional(),
   skill: skillRequirementSchema.optional(),
 });
 

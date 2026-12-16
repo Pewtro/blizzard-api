@@ -95,10 +95,21 @@ const transmogSchema = z.strictObject({
   second_item_modified_appearance_id: z.number().optional(),
 });
 
+const itemUpgradesSchema = z.strictObject({
+  display_string: z.string(),
+  max_value: z.number(),
+  value: z.number(),
+});
+
 const weaponSchema = z.strictObject({
   attack_speed: displayStringValueSchema,
   damage: damageSchema,
   dps: displayStringValueSchema,
+});
+
+const factionRequirementSchema = z.strictObject({
+  display_string: z.string(),
+  value: nameTypeSchema,
 });
 
 const itemElementSchema = z.strictObject({
@@ -111,34 +122,15 @@ const playableClassesSchema = z.strictObject({
   links: z.array(nameIdKeySchema),
 });
 
-const requirementsSchema = z.strictObject({
-  faction: z
-    .strictObject({
-      display_string: z.string(),
-      value: nameTypeSchema,
-    })
-    .optional(),
-  level: z
-    .strictObject({
-      display_string: z.string(),
-      value: z.number().optional(),
-    })
-    .optional(),
-  playable_classes: playableClassesSchema.optional(),
-  playable_races: playableClassesSchema.optional(),
-  reputation: z
-    .strictObject({
-      display_string: z.string(),
-      faction: nameIdKeySchema,
-      min_reputation_level: z.number(),
-    })
-    .optional(),
+const reputationRequirementSchema = z.strictObject({
+  display_string: z.string(),
+  faction: nameIdKeySchema,
+  min_reputation_level: z.number(),
 });
 
-const itemUpgradesSchema = z.strictObject({
+const requirementsLevelSchema = z.strictObject({
   display_string: z.string(),
-  max_value: z.number(),
-  value: z.number(),
+  value: z.number().optional(),
 });
 
 const setSchema = z.strictObject({
@@ -147,6 +139,14 @@ const setSchema = z.strictObject({
   item_set: nameIdKeySchema,
   items: z.array(itemElementSchema),
   legacy: z.boolean().optional(),
+});
+
+const requirementsSchema = z.strictObject({
+  faction: factionRequirementSchema.optional(),
+  level: requirementsLevelSchema.optional(),
+  playable_classes: playableClassesSchema.optional(),
+  playable_races: playableClassesSchema.optional(),
+  reputation: reputationRequirementSchema.optional(),
 });
 
 const equippedItemSchema = z.strictObject({

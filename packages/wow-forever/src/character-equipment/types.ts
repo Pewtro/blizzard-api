@@ -115,9 +115,16 @@ interface PlayableClasses {
   links: Array<NullishNameIdKey>;
 }
 
+interface ReputationRequirement {
+  display_string: string;
+  faction: NameIdKey;
+  min_reputation_level: number;
+}
+
 interface Requirements {
   level?: DisplayStringValue;
   playable_classes?: PlayableClasses;
+  reputation?: ReputationRequirement;
   skill?: SkillRequirement;
 }
 
