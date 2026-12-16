@@ -3,6 +3,12 @@ import { z } from 'zod';
 import { nameIdKeySchema, nameIdSchema, responseBaseSchema } from '../core';
 import { characterReferenceSchema } from './shared';
 
+const specializationSchema = z.strictObject({
+  id: z.number().optional(),
+  key: z.string().optional(),
+  name: z.string(),
+});
+
 const tierSchema = z.strictObject({
   known_recipes: z.array(nameIdKeySchema).optional(),
   max_skill_points: z.number(),
@@ -19,7 +25,7 @@ const secondarySchema = z.strictObject({
 
 const primarySchema = z.strictObject({
   profession: nameIdKeySchema,
-  specialization: nameIdKeySchema.optional(),
+  specialization: specializationSchema.optional(),
   tiers: z.array(tierSchema),
 });
 

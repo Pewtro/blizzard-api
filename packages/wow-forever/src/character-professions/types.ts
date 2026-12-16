@@ -13,7 +13,7 @@ export interface CharacterProfessionsSummaryResponse extends ResponseBase {
 
 interface Primary {
   profession: NameIdKey;
-  specialization?: NameIdKey;
+  specialization?: Specialization;
   tiers: Array<Tier>;
 }
 
@@ -22,6 +22,12 @@ interface Secondary {
   profession: NameIdKey;
   skill_points?: number;
   tiers?: Array<Tier>;
+}
+
+interface Specialization {
+  id?: number;
+  key?: string;
+  name: string;
 }
 
 interface Tier {

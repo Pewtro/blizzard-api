@@ -36,18 +36,20 @@ const choiceSchema = z.strictObject({
   name: z.string().optional().nullable(),
 });
 
-const customizationSchema = z.strictObject({
-  choice: choiceSchema,
-  option: z.strictObject({
-    id: z.number(),
-    name: z.string().optional().nullable(),
-  }),
+const optionSchema = z.strictObject({
+  id: z.number(),
+  name: z.string().optional().nullable(),
 });
 
 const borderEmblemSchema = z.strictObject({
   color: rgbWithIdSchema,
   id: z.number(),
   media: idKeySchema,
+});
+
+const customizationSchema = z.strictObject({
+  choice: choiceSchema,
+  option: optionSchema,
 });
 
 const guildCrestSchema = z.strictObject({
