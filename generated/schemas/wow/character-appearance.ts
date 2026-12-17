@@ -61,7 +61,7 @@ const guildCrestSchema = z.strictObject({
 });
 
 export const characterAppearanceResponseSchema = responseBaseSchema.extend({
-  active_spec: nameIdKeySchema,
+  active_spec: nameIdKeySchema.optional(),
   character: characterSchema,
   customizations: z.array(customizationSchema),
   faction: factionSchema,

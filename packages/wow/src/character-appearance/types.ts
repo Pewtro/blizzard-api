@@ -1,7 +1,7 @@
 import type { Character, Color, Faction, Gender, IdKey, NameIdKey, ResponseBase } from '@blizzard-api/core';
 
 export interface CharacterAppearanceResponse extends ResponseBase {
-  active_spec: NameIdKey;
+  active_spec?: NameIdKey;
   character: Character;
   customizations: Array<Customization>;
   faction: Faction;
