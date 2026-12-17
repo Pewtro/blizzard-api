@@ -1,4 +1,4 @@
-import type { Character, KeyBase, NameIdKey, ResponseBase } from '@blizzard-api/core';
+import type { Character, IdKey, KeyBase, NameIdKey, ResponseBase } from '@blizzard-api/core';
 
 export interface CharacterSpecializationsSummaryResponse extends ResponseBase {
   active_hero_talent_tree?: NameIdKey;
@@ -25,7 +25,7 @@ interface PvpTalentSlot {
 
 interface Selected {
   spell_tooltip: SpellTooltip;
-  talent: KeyBase & { id: number; name?: string };
+  talent: IdKey & { name?: null | string };
 }
 
 interface SelectedTalent {
@@ -48,5 +48,5 @@ interface SpellTooltip {
   description?: string;
   power_cost?: null | string;
   range?: string;
-  spell: KeyBase & { id: number; name?: string };
+  spell: IdKey & { name?: null | string };
 }
