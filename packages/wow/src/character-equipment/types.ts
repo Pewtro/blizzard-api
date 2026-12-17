@@ -142,7 +142,7 @@ interface Set {
   effects: Array<Effect>;
   item_set: NameIdKey;
   items: Array<ItemElement>;
-  legacy?: boolean;
+  legacy?: boolean | string;
 }
 
 interface Socket {

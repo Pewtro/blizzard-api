@@ -138,7 +138,7 @@ const setSchema = z.strictObject({
   effects: z.array(effectSchema),
   item_set: nameIdKeySchema,
   items: z.array(itemElementSchema),
-  legacy: z.boolean().optional(),
+  legacy: z.union([z.boolean(), z.string()]).optional(),
 });
 
 const requirementsSchema = z.strictObject({
