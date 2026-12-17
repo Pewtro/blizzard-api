@@ -1,4 +1,4 @@
-import type { NameIdKey, NullishNameId, ResponseBase } from '@blizzard-api/core';
+import type { NullishNameId, NullishNameIdKey, ResponseBase } from '@blizzard-api/core';
 import type { CharacterReference } from '../shared/types';
 
 /**
@@ -11,8 +11,8 @@ export interface CharacterSpecializationsSummaryResponse extends ResponseBase {
 }
 
 interface Specialization {
-  specialization: NameIdKey;
-  specialization_name: string;
+  specialization: NullishNameIdKey;
+  specialization_name: null | string;
   spent_points: number;
   talents: Array<Talent>;
 }
