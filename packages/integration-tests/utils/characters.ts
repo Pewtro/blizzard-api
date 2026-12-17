@@ -30,6 +30,11 @@ const classicGuilds: Record<ClassicNamespace, { name: string; realm: string }> =
   'profile-classic': { name: 'raid-drømmen', realm: 'shekzeer' },
   'profile-classicann': { name: 'the-legacy', realm: 'thunderstrike' },
 };
+const retailGuilds = [
+  { name: 'pure', realm: 'turalyon' },
+  { name: 'phoenix', realm: 'silvermoon' },
+] as const;
+const wowForeverGuilds = ['skademaskinen', 'teamraiddrømmen', 'who'] as const;
 
 const rosterPromises = new Map<string, Promise<unknown>>();
 const reachableProfileCount = 8;
@@ -144,17 +149,22 @@ const getCachedRoster = <T>(key: string, load: () => Promise<T>): Promise<T> => 
 
 const loadWowRoster = async (classId?: number): Promise<Array<WowCharacterFixture>> => {
   const client = await getIntegrationTestClient();
-  const response = await client.sendRequest(wowGuildRoster('turalyon', 'pure'));
-  const parsed = wowGuildRosterResponseSchema.safeParse(response);
-  if (!parsed.success) {
-    throw new Error(`Could not select a retail WoW character: ${parsed.error.message}`);
-  }
+  const candidateGroups = await Promise.all(
+    retailGuilds.map(async ({ name, realm }) => {
+      const response = await client.sendRequest(wowGuildRoster(realm, name));
+      const parsed = wowGuildRosterResponseSchema.safeParse(response);
+      if (!parsed.success) {
+        throw new Error(`Could not select a retail WoW character from ${realm}/${name}: ${parsed.error.message}`);
+      }
 
-  const candidates = parsed.data.members.map(({ character }) => ({
-    classId: character.playable_class.id,
-    name: character.name,
-    realm: character.realm.slug,
-  }));
+      return parsed.data.members.map(({ character }) => ({
+        classId: character.playable_class.id,
+        name: character.name,
+        realm: character.realm.slug,
+      }));
+    }),
+  );
+  const candidates = candidateGroups.flat();
   const filtered = filterClass(candidates, classId);
   return findReachableProfiles(filtered, async ({ name, realm }) =>
     client.sendRequest(wowCharacterProfileSummary(realm, name)),
@@ -186,28 +196,22 @@ const loadClassicRoster = async (
 
 const loadWowForeverRoster = async (classId?: number): Promise<Array<WowForeverCharacterFixture>> => {
   const client = await getIntegrationTestClient();
-  const responses = await Promise.all([
-    client.sendRequest(foreverGuildRoster('skademaskinen')),
-    client.sendRequest(foreverGuildRoster('teamraiddrømmen')),
-  ]);
-  const candidates: Array<WowForeverCharacterFixture> = [];
+  const candidateGroups = await Promise.all(
+    wowForeverGuilds.map(async (guildSlug) => {
+      const response = await client.sendRequest(foreverGuildRoster(guildSlug));
+      const parsed = foreverGuildRosterResponseSchema.safeParse(response);
+      if (!parsed.success) {
+        throw new Error(`Could not select a WoW Forever character from ${guildSlug}: ${parsed.error.message}`);
+      }
 
-  for (const response of responses) {
-    const parsed = foreverGuildRosterResponseSchema.safeParse(response);
-    if (!parsed.success) {
-      throw new Error(`Could not select a WoW Forever character: ${parsed.error.message}`);
-    }
-
-    candidates.push(
-      ...parsed.data.members.map(({ character }) => ({
+      return parsed.data.members.map(({ character }) => ({
         classId: character.playable_class.id,
         name: character.name,
         surname: character.surname,
-      })),
-    );
-  }
-
-  const filtered = filterClass(candidates, classId);
+      }));
+    }),
+  );
+  const filtered = filterClass(candidateGroups.flat(), classId);
   return findReachableProfiles(filtered, async ({ name, surname }) =>
     client.sendRequest(foreverCharacterProfileSummary(name, surname)),
   );
