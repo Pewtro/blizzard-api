@@ -83,7 +83,7 @@ interface DecorSearchResponseItem extends KeyBase {
 }
 
 interface DecorSource {
-  achievements?: Array<NameIdKey>;
+  achievements?: Array<NullishNameIdKey>;
   quests?: Array<NameIdKey>;
   recipes?: Array<NameIdKey>;
 }
