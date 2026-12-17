@@ -75,6 +75,7 @@ interface EquippedItem {
   is_subclass_hidden?: boolean;
   item: IdKey;
   item_class: NameIdKey;
+  item_starts_quest?: ItemStartsQuest;
   item_subclass: NameIdKey;
   level?: DisplayStringValue;
   limit_category?: string;
@@ -101,6 +102,11 @@ interface EquippedItem {
 interface ItemElement {
   is_equipped?: boolean;
   item: NullishNameIdKey;
+}
+
+interface ItemStartsQuest {
+  display_string: string;
+  quest: NameIdKey;
 }
 
 interface ModifiedCraftingStat extends NameId, NameType {}

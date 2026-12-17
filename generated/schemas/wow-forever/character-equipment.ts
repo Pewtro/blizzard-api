@@ -60,6 +60,11 @@ const enchantmentSchema = z.strictObject({
   source_item: nullishNameIdKeySchema.optional(),
 });
 
+const itemStartsQuestSchema = z.strictObject({
+  display_string: z.string(),
+  quest: nameIdKeySchema,
+});
+
 const modifiedCraftingStatSchema = nameIdSchema.extend(nameTypeSchema.shape);
 
 const sellPriceSchema = z.strictObject({
@@ -153,6 +158,7 @@ const equippedItemSchema = z.strictObject({
   is_subclass_hidden: z.boolean().optional(),
   item: idKeySchema,
   item_class: nameIdKeySchema,
+  item_starts_quest: itemStartsQuestSchema.optional(),
   item_subclass: nameIdKeySchema,
   level: displayStringValueSchema.optional(),
   limit_category: z.string().optional(),
