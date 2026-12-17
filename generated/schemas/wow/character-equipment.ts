@@ -65,6 +65,11 @@ const enchantmentSlotSchema = z.strictObject({
   type: z.string(),
 });
 
+const enchantmentSpellSchema = z.strictObject({
+  description: z.string(),
+  spell: nameIdKeySchema,
+});
+
 const armorSchema = z.strictObject({
   display: nameDescriptionSchema,
   value: z.number(),
@@ -75,6 +80,7 @@ const enchantmentSchema = z.strictObject({
   enchantment_id: z.number(),
   enchantment_slot: enchantmentSlotSchema,
   source_item: nameIdKeySchema.optional(),
+  spell: enchantmentSpellSchema.optional(),
 });
 
 const modifiedCraftingStatSchema = nameIdSchema.extend(nameTypeSchema.shape);

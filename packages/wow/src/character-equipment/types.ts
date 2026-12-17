@@ -70,12 +70,19 @@ interface Enchantment {
   enchantment_id: number;
   enchantment_slot: EnchantmentSlot;
   source_item?: NameIdKey;
+  spell?: EnchantmentSpell;
 }
 
 interface EnchantmentSlot {
   id: number;
   type: string;
 }
+
+interface EnchantmentSpell {
+  description: string;
+  spell: NameIdKey;
+}
+
 interface EquippedItem {
   armor?: Armor;
   artifact_xp?: number;
