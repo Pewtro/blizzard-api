@@ -67,6 +67,7 @@ interface EquippedItem {
   armor?: Armor;
   binding?: NameType;
   bonus_list?: Array<number>;
+  charges?: DisplayStringValue;
   context?: number;
   description?: string;
   durability?: DisplayStringValue;
