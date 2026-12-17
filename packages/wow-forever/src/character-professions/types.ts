@@ -7,8 +7,8 @@ import type { CharacterReference } from '../shared/types';
  */
 export interface CharacterProfessionsSummaryResponse extends ResponseBase {
   character: CharacterReference;
-  primaries: Array<Primary>;
-  secondaries: Array<Secondary>;
+  primaries?: Array<Primary>;
+  secondaries?: Array<Secondary>;
 }
 
 interface Primary {

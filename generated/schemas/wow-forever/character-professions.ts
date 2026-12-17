@@ -31,6 +31,6 @@ const primarySchema = z.strictObject({
 
 export const characterProfessionsSummaryResponseSchema = responseBaseSchema.extend({
   character: characterReferenceSchema,
-  primaries: z.array(primarySchema),
-  secondaries: z.array(secondarySchema),
+  primaries: z.array(primarySchema).optional(),
+  secondaries: z.array(secondarySchema).optional(),
 });
