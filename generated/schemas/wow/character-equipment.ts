@@ -133,6 +133,11 @@ const requirementsLevelSchema = z.strictObject({
   value: z.number().optional(),
 });
 
+const skillRequirementSchema = z.strictObject({
+  display_string: z.string(),
+  profession: nameIdKeySchema,
+});
+
 const setSchema = z.strictObject({
   display_string: z.string(),
   effects: z.array(effectSchema),
@@ -147,6 +152,7 @@ const requirementsSchema = z.strictObject({
   playable_classes: playableClassesSchema.optional(),
   playable_races: playableClassesSchema.optional(),
   reputation: reputationRequirementSchema.optional(),
+  skill: skillRequirementSchema.optional(),
 });
 
 const equippedItemSchema = z.strictObject({

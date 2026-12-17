@@ -125,6 +125,7 @@ interface Requirements {
   playable_classes?: PlayableClasses;
   playable_races?: PlayableClasses;
   reputation?: ReputationRequirement;
+  skill?: SkillRequirement;
 }
 
 interface RequirementsLevel {
@@ -143,6 +144,11 @@ interface Set {
   item_set: NameIdKey;
   items: Array<ItemElement>;
   legacy?: boolean | string;
+}
+
+interface SkillRequirement {
+  display_string: string;
+  profession: NameIdKey;
 }
 
 interface Socket {

@@ -115,9 +115,10 @@ const playableClassesSchema = z.strictObject({
   links: z.array(nameIdKeySchema),
 });
 
-const requirementsSchema = z.strictObject({
-  level: displayStringValueSchema,
-  playable_classes: playableClassesSchema.optional(),
+const skillRequirementSchema = z.strictObject({
+  display_string: z.string(),
+  level: z.number(),
+  profession: nameIdKeySchema,
 });
 
 const setSchema = z.strictObject({
@@ -125,6 +126,12 @@ const setSchema = z.strictObject({
   effects: z.array(effectSchema).optional(),
   item_set: nameIdKeySchema.optional(),
   items: z.array(itemElementSchema).optional(),
+});
+
+const requirementsSchema = z.strictObject({
+  level: displayStringValueSchema,
+  playable_classes: playableClassesSchema.optional(),
+  skill: skillRequirementSchema.optional(),
 });
 
 const equippedItemSchema = z.strictObject({

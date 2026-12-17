@@ -114,6 +114,7 @@ interface PlayableClasses {
 interface Requirements {
   level: DisplayStringValue;
   playable_classes?: PlayableClasses;
+  skill?: SkillRequirement;
 }
 
 interface SellPrice {
@@ -126,6 +127,12 @@ interface Set {
   effects?: Array<Effect>;
   item_set?: NameIdKey;
   items?: Array<ItemElement>;
+}
+
+interface SkillRequirement {
+  display_string: string;
+  level: number;
+  profession: NameIdKey;
 }
 
 interface Socket {
