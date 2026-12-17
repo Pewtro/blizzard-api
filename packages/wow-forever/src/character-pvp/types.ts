@@ -1,4 +1,4 @@
-import type { NameId, ResponseBase } from '@blizzard-api/core';
+import type { NullishNameId, ResponseBase } from '@blizzard-api/core';
 import type { CharacterReference } from '../shared/types';
 
 /**
@@ -20,5 +20,5 @@ interface MatchStatistics {
 
 interface PvpMapStatistic {
   match_statistics: MatchStatistics;
-  world_map: NameId;
+  world_map: NullishNameId;
 }
