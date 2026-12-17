@@ -34,7 +34,7 @@ const retailGuilds = [
   { name: 'pure', realm: 'turalyon' },
   { name: 'phoenix', realm: 'silvermoon' },
 ] as const;
-const wowForeverGuilds = ['skademaskinen', 'teamraiddrømmen', 'who'] as const;
+const wowForeverGuilds = ['skademaskinen', 'teamraiddrømmen', 'numen'] as const;
 
 const rosterPromises = new Map<string, Promise<unknown>>();
 const reachableProfileCount = 8;
