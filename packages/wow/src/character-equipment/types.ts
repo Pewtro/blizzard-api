@@ -11,6 +11,35 @@ interface Armor {
   value: number;
 }
 
+interface AzeriteDetails {
+  level?: AzeriteLevel;
+  percentage_to_next_level?: number;
+  selected_essences?: Array<AzeriteEssence>;
+  selected_powers?: Array<AzeritePower>;
+  selected_powers_string?: string;
+}
+
+interface AzeriteEssence {
+  essence: NameIdKey;
+  main_spell_tooltip?: SpellTooltip;
+  media: IdKey;
+  passive_spell_tooltip?: SpellTooltip;
+  rank: number;
+  slot: number;
+}
+
+interface AzeriteLevel {
+  display_string: string;
+  value: number;
+}
+
+interface AzeritePower {
+  id: number;
+  is_display_hidden?: boolean;
+  spell_tooltip: SpellTooltip;
+  tier: number;
+}
+
 interface Damage {
   damage_class: NameType;
   display_string: string;
@@ -47,9 +76,10 @@ interface EnchantmentSlot {
   id: number;
   type: string;
 }
-
 interface EquippedItem {
   armor?: Armor;
+  artifact_xp?: number;
+  azerite_details?: AzeriteDetails;
   binding: NameType;
   bonus_list?: Array<number>;
   context?: number;
@@ -61,6 +91,7 @@ interface EquippedItem {
   item: IdKey;
   item_class: NameIdKey;
   item_subclass: NameIdKey;
+  legacy?: string;
   level: DisplayStringValue;
   limit_category?: string;
   media: IdKey;
@@ -108,7 +139,7 @@ interface NameDescription {
   display_string: string;
 }
 
-interface PlayableClasses {
+interface PlayableClassRaceSpec {
   display_string: string;
   links: Array<NameIdKey>;
 }
@@ -122,8 +153,9 @@ interface ReputationRequirement {
 interface Requirements {
   faction?: FactionRequirement;
   level?: RequirementsLevel;
-  playable_classes?: PlayableClasses;
-  playable_races?: PlayableClasses;
+  playable_classes?: PlayableClassRaceSpec;
+  playable_races?: PlayableClassRaceSpec;
+  playable_specializations?: PlayableClassRaceSpec;
   reputation?: ReputationRequirement;
   skill?: SkillRequirement;
 }
@@ -148,6 +180,7 @@ interface Set {
 
 interface SkillRequirement {
   display_string: string;
+  level?: number;
   profession: NameIdKey;
 }
 
@@ -163,6 +196,14 @@ interface Socket {
 interface Spell {
   description: string;
   display_color?: Color;
+  spell: NameIdKey;
+}
+
+interface SpellTooltip {
+  cast_time: string;
+  cooldown?: string;
+  description: string;
+  range?: string;
   spell: NameIdKey;
 }
 

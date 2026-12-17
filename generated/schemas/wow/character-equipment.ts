@@ -15,6 +15,26 @@ const nameDescriptionSchema = z.strictObject({
   display_string: z.string(),
 });
 
+const azeriteLevelSchema = z.strictObject({
+  display_string: z.string(),
+  value: z.number(),
+});
+
+const spellTooltipSchema = z.strictObject({
+  cast_time: z.string(),
+  cooldown: z.string().optional(),
+  description: z.string(),
+  range: z.string().optional(),
+  spell: nameIdKeySchema,
+});
+
+const azeritePowerSchema = z.strictObject({
+  id: z.number(),
+  is_display_hidden: z.boolean().optional(),
+  spell_tooltip: spellTooltipSchema,
+  tier: z.number(),
+});
+
 const damageSchema = z.strictObject({
   damage_class: nameTypeSchema,
   display_string: z.string(),
@@ -117,7 +137,7 @@ const itemElementSchema = z.strictObject({
   item: nameIdKeySchema,
 });
 
-const playableClassesSchema = z.strictObject({
+const playableClassRaceSpecSchema = z.strictObject({
   display_string: z.string(),
   links: z.array(nameIdKeySchema),
 });
@@ -135,6 +155,7 @@ const requirementsLevelSchema = z.strictObject({
 
 const skillRequirementSchema = z.strictObject({
   display_string: z.string(),
+  level: z.number().optional(),
   profession: nameIdKeySchema,
 });
 
@@ -146,17 +167,37 @@ const setSchema = z.strictObject({
   legacy: z.union([z.boolean(), z.string()]).optional(),
 });
 
+const azeriteEssenceSchema = z.strictObject({
+  essence: nameIdKeySchema,
+  main_spell_tooltip: spellTooltipSchema.optional(),
+  media: idKeySchema,
+  passive_spell_tooltip: spellTooltipSchema.optional(),
+  rank: z.number(),
+  slot: z.number(),
+});
+
+const azeriteDetailsSchema = z.strictObject({
+  level: azeriteLevelSchema.optional(),
+  percentage_to_next_level: z.number().optional(),
+  selected_essences: z.array(azeriteEssenceSchema).optional(),
+  selected_powers: z.array(azeritePowerSchema).optional(),
+  selected_powers_string: z.string().optional(),
+});
+
 const requirementsSchema = z.strictObject({
   faction: factionRequirementSchema.optional(),
   level: requirementsLevelSchema.optional(),
-  playable_classes: playableClassesSchema.optional(),
-  playable_races: playableClassesSchema.optional(),
+  playable_classes: playableClassRaceSpecSchema.optional(),
+  playable_races: playableClassRaceSpecSchema.optional(),
+  playable_specializations: playableClassRaceSpecSchema.optional(),
   reputation: reputationRequirementSchema.optional(),
   skill: skillRequirementSchema.optional(),
 });
 
 const equippedItemSchema = z.strictObject({
   armor: armorSchema.optional(),
+  artifact_xp: z.number().optional(),
+  azerite_details: azeriteDetailsSchema.optional(),
   binding: nameTypeSchema,
   bonus_list: z.array(z.number()).optional(),
   context: z.number().optional(),
@@ -168,6 +209,7 @@ const equippedItemSchema = z.strictObject({
   item: idKeySchema,
   item_class: nameIdKeySchema,
   item_subclass: nameIdKeySchema,
+  legacy: z.string().optional(),
   level: displayStringValueSchema,
   limit_category: z.string().optional(),
   media: idKeySchema,
