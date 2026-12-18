@@ -62,11 +62,10 @@ export const journalSectionSchema: z.ZodType<JournalSection> = z.lazy(() =>
     creature_display: creatureDisplaySchema.optional(),
     id: z.number(),
     sections: z.array(journalSectionSchema).optional(),
-    spell: keyBaseSchema
+    spell: idKeySchema
       .and(
         z.strictObject({
-          id: z.number(),
-          name: z.string().optional(),
+          name: z.string().optional().nullable(),
         }),
       )
       .optional(),
@@ -80,11 +79,10 @@ export const journalSectionSearchSchema: z.ZodType<JournalSectionSearch> = z.laz
     creature_display: creatureDisplaySchema.optional(),
     id: z.number(),
     sections: z.array(journalSectionSearchSchema).optional(),
-    spell: keyBaseSchema
+    spell: idKeySchema
       .and(
         z.strictObject({
-          id: z.number(),
-          name: z.string().optional(),
+          name: z.string().optional().nullable(),
         }),
       )
       .optional(),
