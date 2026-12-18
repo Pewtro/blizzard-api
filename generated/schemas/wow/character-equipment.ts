@@ -7,6 +7,7 @@ import {
   nameIdKeySchema,
   nameIdSchema,
   nameTypeSchema,
+  nullishNameIdKeySchema,
   responseBaseSchema,
 } from '../core';
 
@@ -102,7 +103,7 @@ const socketSchema = z.strictObject({
 const spellSchema = z.strictObject({
   description: z.string().nullable(),
   display_color: colorSchema.optional(),
-  spell: nameIdKeySchema,
+  spell: nullishNameIdKeySchema,
 });
 
 const statSchema = z.strictObject({

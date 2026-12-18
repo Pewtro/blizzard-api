@@ -1,4 +1,13 @@
-import type { Character, Color, IdKey, NameId, NameIdKey, NameType, ResponseBase } from '@blizzard-api/core';
+import type {
+  Character,
+  Color,
+  IdKey,
+  NameId,
+  NameIdKey,
+  NameType,
+  NullishNameIdKey,
+  ResponseBase,
+} from '@blizzard-api/core';
 
 export interface CharacterEquipmentSummaryResponse extends ResponseBase {
   character: Character;
@@ -203,7 +212,7 @@ interface Socket {
 interface Spell {
   description: null | string;
   display_color?: Color;
-  spell: NameIdKey;
+  spell: NullishNameIdKey;
 }
 
 interface SpellTooltip {
