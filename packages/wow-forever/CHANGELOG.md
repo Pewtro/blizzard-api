@@ -1,5 +1,24 @@
 # @blizzard-api/wow-forever
 
+## 0.5.0
+
+### Minor Changes
+
+- 9ab524e: Add optional charges to equipped items
+- 5801b2a: Add reputation as a potential requirement for an item
+- cacea9c: Add optional item_starts_quest to equipped items
+
+### Patch Changes
+
+- bd2522a: Mark item spell descriptions as nullable
+- e6a6c17: Mark world_map in pvp_map_statistics as having nullable names
+- da274b4: Mark a character specialization as having nullable names
+- 5c83911: Mark some primary profession specializations as only having a name
+- 2e383b4: Mark primary and secondary professions as optional in profession summary
+- a79f83d: Mark journal spell names as nullable
+- b73052b: Update character equipment with enchant charges, level for equipped items, is_hidden property and nullable names
+- fdc3306: Mark a bunch of statistics as optional as they might not exist on very low level characters
+
 ## 0.4.0
 
 ### Minor Changes
