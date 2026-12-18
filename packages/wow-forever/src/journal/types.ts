@@ -118,7 +118,7 @@ export interface JournalSection {
   creature_display?: CreatureDisplay;
   id: number;
   sections?: Array<JournalSection>;
-  spell?: KeyBase & { id: number; name?: string };
+  spell?: IdKey & { name?: null | string };
   title?: null | string;
 }
 
@@ -127,7 +127,7 @@ export interface JournalSectionSearch {
   creature_display?: CreatureDisplay;
   id: number;
   sections?: Array<JournalSectionSearch>;
-  spell?: KeyBase & { id: number; name?: string };
+  spell?: IdKey & { name?: null | string };
   title?: Record<Locales, string>;
 }
 
