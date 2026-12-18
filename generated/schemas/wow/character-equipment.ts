@@ -139,6 +139,11 @@ const factionRequirementSchema = z.strictObject({
   value: nameTypeSchema,
 });
 
+const itemAbilitySchema = z.strictObject({
+  display_string: z.string(),
+  spell: nameIdKeySchema,
+});
+
 const itemElementSchema = z.strictObject({
   is_equipped: z.boolean().optional(),
   item: nameIdKeySchema,
@@ -192,6 +197,7 @@ const azeriteDetailsSchema = z.strictObject({
 });
 
 const requirementsSchema = z.strictObject({
+  ability: itemAbilitySchema.optional(),
   faction: factionRequirementSchema.optional(),
   level: requirementsLevelSchema.optional(),
   playable_classes: playableClassRaceSpecSchema.optional(),

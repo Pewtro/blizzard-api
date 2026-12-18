@@ -137,6 +137,11 @@ interface FactionRequirement {
   value: NameType;
 }
 
+interface ItemAbility {
+  display_string: string;
+  spell: NameIdKey;
+}
+
 interface ItemElement {
   is_equipped?: boolean;
   item: NameIdKey;
@@ -167,6 +172,7 @@ interface ReputationRequirement {
 }
 
 interface Requirements {
+  ability?: ItemAbility;
   faction?: FactionRequirement;
   level?: RequirementsLevel;
   playable_classes?: PlayableClassRaceSpec;
