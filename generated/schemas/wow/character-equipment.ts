@@ -32,7 +32,7 @@ const spellTooltipSchema = z.strictObject({
 const azeritePowerSchema = z.strictObject({
   id: z.number(),
   is_display_hidden: z.boolean().optional(),
-  spell_tooltip: spellTooltipSchema,
+  spell_tooltip: spellTooltipSchema.optional(),
   tier: z.number(),
 });
 
@@ -180,11 +180,12 @@ const setSchema = z.strictObject({
 });
 
 const azeriteEssenceSchema = z.strictObject({
-  essence: nameIdKeySchema,
+  display_string: z.string().optional(),
+  essence: nameIdKeySchema.optional(),
   main_spell_tooltip: spellTooltipSchema.optional(),
-  media: idKeySchema,
+  media: idKeySchema.optional(),
   passive_spell_tooltip: spellTooltipSchema.optional(),
-  rank: z.number(),
+  rank: z.number().optional(),
   slot: z.number(),
 });
 

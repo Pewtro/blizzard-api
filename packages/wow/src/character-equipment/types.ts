@@ -29,11 +29,12 @@ interface AzeriteDetails {
 }
 
 interface AzeriteEssence {
-  essence: NameIdKey;
+  display_string?: string;
+  essence?: NameIdKey;
   main_spell_tooltip?: SpellTooltip;
-  media: IdKey;
+  media?: IdKey;
   passive_spell_tooltip?: SpellTooltip;
-  rank: number;
+  rank?: number;
   slot: number;
 }
 
@@ -45,7 +46,7 @@ interface AzeriteLevel {
 interface AzeritePower {
   id: number;
   is_display_hidden?: boolean;
-  spell_tooltip: SpellTooltip;
+  spell_tooltip?: SpellTooltip;
   tier: number;
 }
 
