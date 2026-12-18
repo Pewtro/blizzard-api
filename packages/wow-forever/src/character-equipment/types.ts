@@ -163,7 +163,7 @@ interface Socket {
 }
 
 interface Spell {
-  description: string;
+  description: null | string;
   display_color?: Color;
   spell: NullishNameIdKey;
 }

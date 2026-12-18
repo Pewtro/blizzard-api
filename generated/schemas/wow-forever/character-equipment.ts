@@ -82,7 +82,7 @@ const socketSchema = z.strictObject({
 });
 
 const spellSchema = z.strictObject({
-  description: z.string(),
+  description: z.string().nullable(),
   display_color: colorSchema.optional(),
   spell: nullishNameIdKeySchema,
 });
