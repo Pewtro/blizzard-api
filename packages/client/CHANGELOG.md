@@ -1,5 +1,11 @@
 # @blizzard-api/client
 
+## 5.5.10
+
+### Patch Changes
+
+- 73995e2: Update ky to 2.3.0
+
 ## 5.5.9
 
 ### Patch Changes

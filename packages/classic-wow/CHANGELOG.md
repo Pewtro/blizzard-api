@@ -1,5 +1,15 @@
 # @blizzard-api/classic-wow
 
+## 4.5.0
+
+### Minor Changes
+
+- 549d4e1: Add skill, usually profession, as an optionial requirement to equip an item
+
+### Patch Changes
+
+- bd2522a: Mark item spell descriptions as nullable
+
 ## 4.4.0
 
 ### Minor Changes

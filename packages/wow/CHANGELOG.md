@@ -1,5 +1,27 @@
 # @blizzard-api/wow
 
+## 4.4.0
+
+### Minor Changes
+
+- dcc45a5: Add optional level to skill requirement for items
+- dcc45a5: Add playable_specializations to an equipped item requirement
+- 9ed9128: Add spell as an optional property on enchantments
+- 549d4e1: Add skill, usually profession, as an optionial requirement to equip an item
+- e254423: Add ability as a possible item requirement
+- dcc45a5: Add artifact_xp, azerite_details and legacy to equipped item details
+
+### Patch Changes
+
+- bd2522a: Mark item spell descriptions as nullable
+- baa1185: Mark journal spell names as nullable
+- ab145e3: Mark spell names attached to items as having nullable names
+- 2cd5f28: Mark active_spec in the character appearance response optional
+- e602461: Mark decor source achievements as having nullable names
+- 75bef0c: Mark some azerite_details properties as optional
+- d1bb738: Mark talent and spell names in tooltips as nullable for character specializations
+- f2b569b: Equipped item sets legacy can now be a string as well as a boolean
+
 ## 4.3.1
 
 ### Patch Changes
