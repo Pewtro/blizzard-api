@@ -238,6 +238,7 @@ const equippedItemSchema = z.strictObject({
   set: setSchema.optional(),
   shield_block: armorSchema.optional(),
   slot: nameTypeSchema,
+  socket_bonus: z.string().optional(),
   sockets: z.array(socketSchema).optional(),
   spells: z.array(spellSchema).optional(),
   stats: z.array(statSchema).optional(),

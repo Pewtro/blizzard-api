@@ -123,6 +123,7 @@ interface EquippedItem {
   set?: Set;
   shield_block?: Armor;
   slot: NameType;
+  socket_bonus?: string;
   sockets?: Array<Socket>;
   spells?: Array<Spell>;
   stats?: Array<Stat>;
