@@ -122,7 +122,7 @@ const playableClassesSchema = z.strictObject({
 
 const reputationRequirementSchema = z.strictObject({
   display_string: z.string(),
-  faction: nameIdKeySchema,
+  faction: nullishNameIdKeySchema,
   min_reputation_level: z.number(),
 });
 

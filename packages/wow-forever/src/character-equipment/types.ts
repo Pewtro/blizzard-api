@@ -124,7 +124,7 @@ interface PlayableClasses {
 
 interface ReputationRequirement {
   display_string: string;
-  faction: NameIdKey;
+  faction: NullishNameIdKey;
   min_reputation_level: number;
 }
 
