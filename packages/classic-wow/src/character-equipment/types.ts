@@ -132,7 +132,7 @@ interface SellPrice {
 interface Set {
   display_string?: string;
   effects?: Array<Effect>;
-  item_set?: NameIdKey;
+  item_set?: NullishNameIdKey;
   items?: Array<ItemElement>;
 }
 
@@ -165,7 +165,7 @@ interface Stat {
 
 interface Transmog {
   display_string: string;
-  item: NameIdKey;
+  item: NullishNameIdKey;
   item_modified_appearance_id: number;
 }
 

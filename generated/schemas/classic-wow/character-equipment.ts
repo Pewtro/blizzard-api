@@ -95,7 +95,7 @@ const statSchema = z.strictObject({
 
 const transmogSchema = z.strictObject({
   display_string: z.string(),
-  item: nameIdKeySchema,
+  item: nullishNameIdKeySchema,
   item_modified_appearance_id: z.number(),
 });
 
@@ -130,7 +130,7 @@ const skillRequirementSchema = z.strictObject({
 const setSchema = z.strictObject({
   display_string: z.string().optional(),
   effects: z.array(effectSchema).optional(),
-  item_set: nameIdKeySchema.optional(),
+  item_set: nullishNameIdKeySchema.optional(),
   items: z.array(itemElementSchema).optional(),
 });
 
