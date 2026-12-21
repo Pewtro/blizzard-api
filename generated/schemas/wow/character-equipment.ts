@@ -224,7 +224,7 @@ const equippedItemSchema = z.strictObject({
   item_class: nameIdKeySchema,
   item_subclass: nameIdKeySchema,
   legacy: z.string().optional(),
-  level: displayStringValueSchema,
+  level: displayStringValueSchema.optional(),
   limit_category: z.string().optional(),
   media: idKeySchema,
   modified_appearance_id: z.number().optional(),

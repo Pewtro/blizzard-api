@@ -109,7 +109,7 @@ interface EquippedItem {
   item_class: NameIdKey;
   item_subclass: NameIdKey;
   legacy?: string;
-  level: DisplayStringValue;
+  level?: DisplayStringValue;
   limit_category?: string;
   media: IdKey;
   modified_appearance_id?: number;
