@@ -61,7 +61,7 @@ interface EnchantmentSlot {
 
 interface EquippedItem {
   armor?: Armor;
-  binding: NullishNameType;
+  binding?: NullishNameType;
   bonus_list?: Array<number>;
   context?: number;
   description?: string;

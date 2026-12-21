@@ -143,7 +143,7 @@ const requirementsSchema = z.strictObject({
 
 const equippedItemSchema = z.strictObject({
   armor: armorSchema.optional(),
-  binding: nullishNameTypeSchema,
+  binding: nullishNameTypeSchema.optional(),
   bonus_list: z.array(z.number()).optional(),
   context: z.number().optional(),
   description: z.string().optional(),
