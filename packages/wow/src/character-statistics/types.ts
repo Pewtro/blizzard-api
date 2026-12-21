@@ -5,36 +5,38 @@ export interface CharacterStatisticsSummaryResponse extends ResponseBase {
   armor: BaseEffectiveStat;
   attack_power: number;
   avoidance: Rating;
-  block: RatingWithValue;
+  block: Rating;
   bonus_armor: number;
   character: Character;
-  dodge: RatingWithValue;
+  dodge: Rating;
   health: number;
   intellect: BaseEffectiveStat;
-  lifesteal: RatingWithValue;
+  lifesteal: Rating;
   main_hand_damage_max: number;
   main_hand_damage_min: number;
   main_hand_dps: number;
   main_hand_speed: number;
   mana_regen: number;
   mana_regen_combat: number;
-  mastery: RatingWithValue;
-  melee_crit: RatingWithValue;
-  melee_haste: RatingWithValue;
+  mastery: Rating;
+  melee_crit: Rating;
+  melee_haste: Rating;
+  movement_speed?: number;
   off_hand_damage_max: number;
   off_hand_damage_min: number;
   off_hand_dps: number;
   off_hand_speed: number;
-  parry: RatingWithValue;
+  parry: Rating;
   power: number;
   power_type: NameIdKey;
-  ranged_crit: RatingWithValue;
-  ranged_haste: RatingWithValue;
+  ranged_crit: Rating;
+  ranged_haste: Rating;
   speed: Rating;
-  spell_crit: RatingWithValue;
-  spell_haste: RatingWithValue;
+  spell_crit: Rating;
+  spell_haste: Rating;
   spell_penetration: number;
   spell_power: number;
+  stagger?: number;
   stamina: BaseEffectiveStat;
   strength: BaseEffectiveStat;
   versatility: number;
@@ -51,10 +53,5 @@ interface BaseEffectiveStat {
 interface Rating {
   rating_bonus: number;
   rating_normalized: number;
-}
-
-interface RatingWithValue {
-  rating_bonus: number;
-  rating_normalized: number;
-  value: number;
+  value?: number;
 }
