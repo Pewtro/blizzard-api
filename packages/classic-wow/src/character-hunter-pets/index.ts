@@ -16,6 +16,6 @@ export function characterHunterPetsSummary(
 ): Resource<CharacterHunterPetsSummaryResponse> {
   return {
     namespace,
-    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/hunter-pets`,
+    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/hunter-pets`,
   };
 }

@@ -12,6 +12,6 @@ export function characterMediaSummary(
 ): Resource<CharacterMediaSummaryResponse> {
   return {
     namespace: 'profile',
-    path: `/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/character-media`,
+    path: `/profile/wow/character/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/character-media`,
   };
 }

@@ -15,6 +15,6 @@ export function characterStatisticsSummary(
 ): Resource<CharacterStatisticsSummaryResponse> {
   return {
     namespace,
-    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/statistics`,
+    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/statistics`,
   };
 }

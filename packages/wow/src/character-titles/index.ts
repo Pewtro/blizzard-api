@@ -12,6 +12,6 @@ export function characterTitlesSummary(
 ): Resource<CharacterTitlesSummaryResponse> {
   return {
     namespace: 'profile',
-    path: `/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/titles`,
+    path: `/profile/wow/character/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/titles`,
   };
 }

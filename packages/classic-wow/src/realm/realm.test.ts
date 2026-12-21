@@ -7,7 +7,7 @@ const namespaces = ['dynamic-classic1x', 'dynamic-classic', 'dynamic-classicann'
 
 describe('classicRealmApi', () => {
   test.each(namespaces)('should return appropriate realm resource in the %s namespace', (namespace) => {
-    const realmSlug = 'test-realm';
+    const realmSlug = 'Test-Realm';
 
     const result = realm(namespace, realmSlug);
 

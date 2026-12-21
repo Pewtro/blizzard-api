@@ -20,6 +20,6 @@ export function characterPvpBracketStatistics(
 ): Resource<CharacterPvpBracketStatisticsResponse> {
   return {
     namespace,
-    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName.toLowerCase())}/pvp-bracket/${encodeURIComponent(pvpBracket)}`,
+    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/pvp-bracket/${encodeURIComponent(pvpBracket)}`,
   };
 }

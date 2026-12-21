@@ -8,7 +8,7 @@ describe('characterHunterPetsSummary', () => {
 
     const expectedResource = {
       namespace: 'profile',
-      path: `/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/hunter-pets`,
+      path: `/profile/wow/character/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/hunter-pets`,
     };
 
     const result = characterHunterPetsSummary(realmSlug, characterName);

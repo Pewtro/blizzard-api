@@ -4,15 +4,15 @@ import type { GuildAchievementsClassicEraResponse, GuildAchievementsResponse } f
 import { guild, guildAchievements, guildActivity, guildRoster } from './index';
 
 const namespaces = ['profile-classic1x', 'profile-classic', 'profile-classicann'] as const;
-const realmSlug = 'some-realm';
-const nameSlug = 'some-guild';
+const realmSlug = 'Some-Realm';
+const nameSlug = 'Some-Guild';
 
 describe('guild API functions', () => {
   test.each(namespaces)('should return correct guild resource in the %s namespace', (namespace) => {
     const result = guild(namespace, realmSlug, nameSlug);
     expect(result).toEqual({
       namespace,
-      path: `/data/wow/guild/${encodeURIComponent(realmSlug)}/${encodeURIComponent(nameSlug)}`,
+      path: '/data/wow/guild/some-realm/some-guild',
     });
   });
 
@@ -20,7 +20,7 @@ describe('guild API functions', () => {
     const result = guildAchievements(namespace, realmSlug, nameSlug);
     expect(result).toEqual({
       namespace,
-      path: `/data/wow/guild/${encodeURIComponent(realmSlug)}/${encodeURIComponent(nameSlug)}/achievements`,
+      path: '/data/wow/guild/some-realm/some-guild/achievements',
     });
   });
 
@@ -28,7 +28,7 @@ describe('guild API functions', () => {
     const result = guildActivity(namespace, realmSlug, nameSlug);
     expect(result).toEqual({
       namespace,
-      path: `/data/wow/guild/${encodeURIComponent(realmSlug)}/${encodeURIComponent(nameSlug)}/activity`,
+      path: '/data/wow/guild/some-realm/some-guild/activity',
     });
   });
 
@@ -36,7 +36,7 @@ describe('guild API functions', () => {
     const result = guildRoster(namespace, realmSlug, nameSlug);
     expect(result).toEqual({
       namespace,
-      path: `/data/wow/guild/${encodeURIComponent(realmSlug)}/${encodeURIComponent(nameSlug)}/roster`,
+      path: '/data/wow/guild/some-realm/some-guild/roster',
     });
   });
 });

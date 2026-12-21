@@ -10,7 +10,7 @@ import type { GuildAchievementsResponse, GuildActivityResponse, GuildResponse, G
 export function guild(nameSlug: string): Resource<GuildResponse> {
   return {
     namespace: 'profile-forever',
-    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug)}`,
+    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug.toLowerCase())}`,
   };
 }
 
@@ -22,7 +22,7 @@ export function guild(nameSlug: string): Resource<GuildResponse> {
 export function guildAchievements(nameSlug: string): Resource<GuildAchievementsResponse> {
   return {
     namespace: 'profile-forever',
-    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug)}/achievements`,
+    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug.toLowerCase())}/achievements`,
   };
 }
 
@@ -34,7 +34,7 @@ export function guildAchievements(nameSlug: string): Resource<GuildAchievementsR
 export function guildActivity(nameSlug: string): Resource<GuildActivityResponse> {
   return {
     namespace: 'profile-forever',
-    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug)}/activity`,
+    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug.toLowerCase())}/activity`,
   };
 }
 
@@ -46,6 +46,6 @@ export function guildActivity(nameSlug: string): Resource<GuildActivityResponse>
 export function guildRoster(nameSlug: string): Resource<GuildRosterResponse> {
   return {
     namespace: 'profile-forever',
-    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug)}/roster`,
+    path: `${wowGuildBasePath}/${encodeURIComponent(nameSlug.toLowerCase())}/roster`,
   };
 }

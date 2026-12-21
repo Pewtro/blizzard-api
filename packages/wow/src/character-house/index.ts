@@ -20,6 +20,6 @@ export function characterHouse(
 ): Resource<CharacterHouseResponse> {
   return {
     namespace: 'profile',
-    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName.toLowerCase())}/house/house-${encodeURIComponent(houseNumber)}`,
+    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/house/house-${encodeURIComponent(houseNumber)}`,
   };
 }

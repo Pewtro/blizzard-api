@@ -3,42 +3,42 @@ import { guild, guildAchievements, guildActivity, guildRoster } from './index';
 
 describe('guild', () => {
   test('should return the correct resource for guild', () => {
-    const realmSlug = 'realm';
-    const nameSlug = 'name';
+    const realmSlug = 'Realm';
+    const nameSlug = 'Guild-Name';
 
     const result = guild(realmSlug, nameSlug);
 
     expect(result.namespace).toBe('profile');
-    expect(result.path).toBe(`/data/wow/guild/${realmSlug}/${nameSlug}`);
+    expect(result.path).toBe('/data/wow/guild/realm/guild-name');
   });
 
   test('should return the correct resource for guildActivity', () => {
-    const realmSlug = 'realm';
-    const nameSlug = 'name';
+    const realmSlug = 'Realm';
+    const nameSlug = 'Guild-Name';
 
     const result = guildActivity(realmSlug, nameSlug);
 
     expect(result.namespace).toBe('profile');
-    expect(result.path).toBe(`/data/wow/guild/${realmSlug}/${nameSlug}/activity`);
+    expect(result.path).toBe('/data/wow/guild/realm/guild-name/activity');
   });
 
   test('should return the correct resource for guildAchievements', () => {
-    const realmSlug = 'realm';
-    const nameSlug = 'name';
+    const realmSlug = 'Realm';
+    const nameSlug = 'Guild-Name';
 
     const result = guildAchievements(realmSlug, nameSlug);
 
     expect(result.namespace).toBe('profile');
-    expect(result.path).toBe(`/data/wow/guild/${realmSlug}/${nameSlug}/achievements`);
+    expect(result.path).toBe('/data/wow/guild/realm/guild-name/achievements');
   });
 
   test('should return the correct resource for guildRoster', () => {
-    const realmSlug = 'realm';
-    const nameSlug = 'name';
+    const realmSlug = 'Realm';
+    const nameSlug = 'Guild-Name';
 
     const result = guildRoster(realmSlug, nameSlug);
 
     expect(result.namespace).toBe('profile');
-    expect(result.path).toBe(`/data/wow/guild/${realmSlug}/${nameSlug}/roster`);
+    expect(result.path).toBe('/data/wow/guild/realm/guild-name/roster');
   });
 });

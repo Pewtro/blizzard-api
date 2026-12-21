@@ -16,6 +16,6 @@ export function characterEquipmentSummary(
 ): Resource<CharacterEquipmentSummaryResponse> {
   return {
     namespace,
-    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/equipment`,
+    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/equipment`,
   };
 }

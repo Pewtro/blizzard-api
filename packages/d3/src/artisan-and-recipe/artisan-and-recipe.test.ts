@@ -13,7 +13,7 @@ describe('artisan and recipe', () => {
   });
   test('recipe should return the correct resource path', ({ expect }) => {
     const artisanSlug = 'blacksmith';
-    const recipeSlug = 'sword';
+    const recipeSlug = 'Sword';
 
     const expectedPath = `${d3BasePath}/artisan/blacksmith/recipe/sword`;
 

@@ -14,6 +14,6 @@ export function mythicRaidLeaderboard(
 ): Resource<MythicRaidLeaderboardResponse> {
   return {
     namespace: 'dynamic',
-    path: `${wowBasePath}/leaderboard/hall-of-fame/${encodeURIComponent(raid)}/${encodeURIComponent(faction)}`,
+    path: `${wowBasePath}/leaderboard/hall-of-fame/${encodeURIComponent(raid.toLowerCase())}/${encodeURIComponent(faction)}`,
   };
 }

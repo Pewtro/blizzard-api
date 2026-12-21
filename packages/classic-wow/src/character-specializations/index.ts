@@ -15,6 +15,6 @@ export function characterSpecializationsSummary(
 ): Resource<CharacterSpecializationsSummaryResponse> {
   return {
     namespace,
-    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug)}/${encodeURIComponent(characterName)}/specializations`,
+    path: `${wowCharacterBasePath}/${encodeURIComponent(realmSlug.toLowerCase())}/${encodeURIComponent(characterName.toLowerCase())}/specializations`,
   };
 }
