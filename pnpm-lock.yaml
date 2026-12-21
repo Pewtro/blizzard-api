@@ -220,8 +220,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(supports-color@8.1.1)
       eslint-plugin-jsdoc:
-        specifier: 65.8.5
-        version: 65.8.5(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+        specifier: 65.8.6
+        version: 65.8.6(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       lefthook:
         specifier: 2.3.3
         version: 2.3.3
@@ -1948,8 +1948,8 @@ packages:
       eslint-import-resolver-node:
         optional: true
 
-  eslint-plugin-jsdoc@65.8.5:
-    resolution: {integrity: sha512-Ww1rsvwbrqxbOWluvG8GzfmlqOh7kNugNoA+GJ60gQnEptB55AmB7EEd6vT2/MFUK65JD7ITQlFwmpnJ/nNzHw==}
+  eslint-plugin-jsdoc@65.8.6:
+    resolution: {integrity: sha512-mLoMeuAm4bPEQDBTJrQjN0naWefxQ5fpAlDT+4fV3JSnOxRfmTFT//k4u+mVMrwbYSyDQFefhLSjtlsvfLuQPQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -4628,7 +4628,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-jsdoc@65.8.5(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3):
+  eslint-plugin-jsdoc@65.8.6(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:
       '@es-joy/escodegen': 5.0.1
       '@es-joy/jsdoccomment': 1.2.11
