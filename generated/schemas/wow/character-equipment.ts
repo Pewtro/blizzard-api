@@ -173,7 +173,7 @@ const skillRequirementSchema = z.strictObject({
 
 const setSchema = z.strictObject({
   display_string: z.string(),
-  effects: z.array(effectSchema),
+  effects: z.array(effectSchema).optional(),
   item_set: nameIdKeySchema,
   items: z.array(itemElementSchema),
   legacy: z.union([z.boolean(), z.string()]).optional(),

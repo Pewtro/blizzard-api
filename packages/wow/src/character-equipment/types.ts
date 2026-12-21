@@ -196,7 +196,7 @@ interface SellPrice {
 
 interface Set {
   display_string: string;
-  effects: Array<Effect>;
+  effects?: Array<Effect>;
   item_set: NameIdKey;
   items: Array<ItemElement>;
   legacy?: boolean | string;
