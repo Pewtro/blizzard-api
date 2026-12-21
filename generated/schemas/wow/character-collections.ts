@@ -10,7 +10,7 @@ const decorItemSchema = z.strictObject({
 
 export const characterCollectionsIndexResponseSchema = responseBaseSchema.extend({
   character: characterSchema,
-  decors: hrefSchema,
+  decors: hrefSchema.optional(),
   heirlooms: hrefSchema,
   mounts: hrefSchema,
   pets: hrefSchema,

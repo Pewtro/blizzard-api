@@ -7,7 +7,7 @@ export interface CharacterCollectionDecorResponse extends ResponseBase {
 
 export interface CharacterCollectionsIndexResponse extends ResponseBase {
   character: Character;
-  decors: Href;
+  decors?: Href;
   heirlooms: Href;
   mounts: Href;
   pets: Href;
