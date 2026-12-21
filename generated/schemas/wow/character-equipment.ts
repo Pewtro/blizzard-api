@@ -214,6 +214,7 @@ const equippedItemSchema = z.strictObject({
   azerite_details: azeriteDetailsSchema.optional(),
   binding: nameTypeSchema,
   bonus_list: z.array(z.number()).optional(),
+  charges: displayStringValueSchema.optional(),
   context: z.number().optional(),
   description: z.string().optional(),
   durability: displayStringValueSchema.optional(),

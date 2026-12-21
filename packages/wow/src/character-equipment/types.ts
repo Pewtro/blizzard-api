@@ -99,6 +99,7 @@ interface EquippedItem {
   azerite_details?: AzeriteDetails;
   binding: NameType;
   bonus_list?: Array<number>;
+  charges?: DisplayStringValue;
   context?: number;
   description?: string;
   durability?: DisplayStringValue;
