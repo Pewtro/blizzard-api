@@ -38,19 +38,23 @@ const selectedTalentSchema = z.strictObject({
 
 const loadoutSchema = z.strictObject({
   is_active: z.boolean(),
-  selected_class_talent_tree: keyBaseSchema.and(
-    z.strictObject({
-      name: z.string(),
-    }),
-  ),
+  selected_class_talent_tree: keyBaseSchema
+    .and(
+      z.strictObject({
+        name: z.string(),
+      }),
+    )
+    .optional(),
   selected_class_talents: z.array(selectedTalentSchema),
   selected_hero_talent_tree: nameIdKeySchema.optional(),
   selected_hero_talents: z.array(selectedTalentSchema).optional(),
-  selected_spec_talent_tree: keyBaseSchema.and(
-    z.strictObject({
-      name: z.string(),
-    }),
-  ),
+  selected_spec_talent_tree: keyBaseSchema
+    .and(
+      z.strictObject({
+        name: z.string(),
+      }),
+    )
+    .optional(),
   selected_spec_talents: z.array(selectedTalentSchema).optional(),
   talent_loadout_code: z.string(),
 });
