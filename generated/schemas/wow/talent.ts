@@ -73,7 +73,13 @@ const tooltipSpellTooltipSchema = z.strictObject({
 
 export const talentResponseSchema = responseBaseSchema.extend({
   id: z.number(),
-  overrides_spell: nameIdKeySchema.optional(),
+  overrides_spell: idKeySchema
+    .and(
+      z.strictObject({
+        name: z.string().optional(),
+      }),
+    )
+    .optional(),
   playable_class: keyBaseSchema
     .and(
       z.strictObject({

@@ -36,7 +36,7 @@ export interface TalentIndexResponse extends ResponseBase {
  */
 export interface TalentResponse extends ResponseBase {
   id: number;
-  overrides_spell?: NameIdKey;
+  overrides_spell?: IdKey & { name?: string };
   playable_class?: KeyBase & { id: number; name?: string };
   playable_specialization?: NameIdKey;
   rank_descriptions?: Array<RankDescription>;
