@@ -8,5 +8,5 @@ export interface CharacterCompletedQuestsResponse extends ResponseBase {
 export interface CharacterQuestsResponse extends ResponseBase {
   character: Character;
   completed: Href;
-  in_progress: Array<NameIdKey>;
+  in_progress?: Array<NameIdKey>;
 }

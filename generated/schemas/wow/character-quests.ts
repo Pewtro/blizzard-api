@@ -10,5 +10,5 @@ export const characterCompletedQuestsResponseSchema = responseBaseSchema.extend(
 export const characterQuestsResponseSchema = responseBaseSchema.extend({
   character: characterSchema,
   completed: hrefSchema,
-  in_progress: z.array(nameIdKeySchema),
+  in_progress: z.array(nameIdKeySchema).optional(),
 });
