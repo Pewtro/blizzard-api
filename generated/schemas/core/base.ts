@@ -91,3 +91,8 @@ export const factionSchema = z.strictObject({
   name: z.string(),
   type: factionsSchema,
 });
+
+export const nonNeutralFactionSchema = z.strictObject({
+  name: z.string(),
+  type: nonNeutralFactionsSchema,
+});

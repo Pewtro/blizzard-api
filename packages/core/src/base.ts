@@ -85,6 +85,14 @@ export interface Faction {
 }
 
 /**
+ * The non-neutral faction associated with a character or entity in World of Warcraft.
+ */
+export interface NonNeutralFaction {
+  name: string;
+  type: NonNeutralFactions;
+}
+
+/**
  * The playable factions in World of Warcraft.
  */
 export type Factions = 'ALLIANCE' | 'HORDE' | 'NEUTRAL';
