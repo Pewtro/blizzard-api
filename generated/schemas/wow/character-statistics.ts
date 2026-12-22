@@ -14,6 +14,12 @@ const ratingSchema = z.strictObject({
   value: z.number().optional(),
 });
 
+const corruptionSchema = z.strictObject({
+  corruption: z.number(),
+  corruption_resistance: z.number(),
+  effective_corruption: z.number(),
+});
+
 export const characterStatisticsSummaryResponseSchema = responseBaseSchema.extend({
   agility: baseEffectiveStatSchema,
   armor: baseEffectiveStatSchema,
@@ -22,6 +28,7 @@ export const characterStatisticsSummaryResponseSchema = responseBaseSchema.exten
   block: ratingSchema,
   bonus_armor: z.number(),
   character: characterSchema,
+  corruption: corruptionSchema.optional(),
   dodge: ratingSchema,
   health: z.number(),
   intellect: baseEffectiveStatSchema,

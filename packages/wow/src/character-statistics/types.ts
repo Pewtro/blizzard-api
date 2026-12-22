@@ -8,6 +8,7 @@ export interface CharacterStatisticsSummaryResponse extends ResponseBase {
   block: Rating;
   bonus_armor: number;
   character: Character;
+  corruption?: Corruption;
   dodge: Rating;
   health: number;
   intellect: BaseEffectiveStat;
@@ -48,6 +49,11 @@ export interface CharacterStatisticsSummaryResponse extends ResponseBase {
 interface BaseEffectiveStat {
   base: number;
   effective: number;
+}
+interface Corruption {
+  corruption: number;
+  corruption_resistance: number;
+  effective_corruption: number;
 }
 
 interface Rating {
