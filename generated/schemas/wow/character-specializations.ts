@@ -5,7 +5,7 @@ import { characterSchema, idKeySchema, keyBaseSchema, nameIdKeySchema, responseB
 const spellTooltipSchema = z.strictObject({
   cast_time: z.string().optional(),
   cooldown: z.string().optional(),
-  description: z.string().optional(),
+  description: z.string().optional().nullable(),
   power_cost: z.string().optional().nullable(),
   range: z.string().optional(),
   spell: idKeySchema.and(

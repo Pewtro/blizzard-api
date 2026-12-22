@@ -45,7 +45,7 @@ interface Specialization {
 interface SpellTooltip {
   cast_time?: string;
   cooldown?: string;
-  description?: string;
+  description?: null | string;
   power_cost?: null | string;
   range?: string;
   spell: IdKey & { name?: null | string };
