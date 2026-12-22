@@ -1,4 +1,4 @@
-import type { Character, NameIdKey, ResponseBase } from '@blizzard-api/core';
+import type { Character, IdKey, ResponseBase } from '@blizzard-api/core';
 
 export interface CharacterStatisticsSummaryResponse extends ResponseBase {
   agility: BaseEffectiveStat;
@@ -30,7 +30,7 @@ export interface CharacterStatisticsSummaryResponse extends ResponseBase {
   off_hand_speed: number;
   parry: RatingWithValue;
   power: number;
-  power_type: NameIdKey;
+  power_type: IdKey & { name?: string };
   ranged_crit: RatingWithValue;
   ranged_haste?: RatingWithValue;
   shadow_resistance?: BaseEffectiveStat;
