@@ -7,6 +7,7 @@ import {
   nameIdKeySchema,
   nameIdSchema,
   nameTypeSchema,
+  nonNeutralFactionSchema,
   nullishNameIdKeySchema,
   responseBaseSchema,
 } from '../core';
@@ -136,7 +137,7 @@ const weaponSchema = z.strictObject({
 
 const factionRequirementSchema = z.strictObject({
   display_string: z.string(),
-  value: nameTypeSchema,
+  value: nonNeutralFactionSchema,
 });
 
 const itemAbilitySchema = z.strictObject({

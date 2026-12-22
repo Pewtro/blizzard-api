@@ -5,6 +5,7 @@ import type {
   NameId,
   NameIdKey,
   NameType,
+  NonNeutralFaction,
   NullishNameIdKey,
   ResponseBase,
 } from '@blizzard-api/core';
@@ -137,7 +138,7 @@ interface EquippedItem {
 
 interface FactionRequirement {
   display_string: string;
-  value: NameType;
+  value: NonNeutralFaction;
 }
 
 interface ItemAbility {
