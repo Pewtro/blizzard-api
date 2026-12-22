@@ -137,7 +137,7 @@ const setSchema = z.strictObject({
 });
 
 const requirementsSchema = z.strictObject({
-  level: displayStringValueSchema,
+  level: displayStringValueSchema.optional(),
   playable_classes: playableClassesSchema.optional(),
   reputation: reputationRequirementSchema.optional(),
   skill: skillRequirementSchema.optional(),

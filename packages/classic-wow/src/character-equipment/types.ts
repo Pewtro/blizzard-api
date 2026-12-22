@@ -118,7 +118,7 @@ interface ReputationRequirement {
 }
 
 interface Requirements {
-  level: DisplayStringValue;
+  level?: DisplayStringValue;
   playable_classes?: PlayableClasses;
   reputation?: ReputationRequirement;
   skill?: SkillRequirement;
