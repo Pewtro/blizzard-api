@@ -109,7 +109,7 @@ const weaponSchema = z.strictObject({
 
 const itemElementSchema = z.strictObject({
   is_equipped: z.boolean().optional(),
-  item: nameIdKeySchema,
+  item: nullishNameIdKeySchema,
 });
 
 const playableClassesSchema = z.strictObject({

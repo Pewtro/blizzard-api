@@ -96,7 +96,7 @@ interface EquippedItem {
 
 interface ItemElement {
   is_equipped?: boolean;
-  item: NameIdKey;
+  item: NullishNameIdKey;
 }
 
 interface ModifiedCraftingStat extends NameId, NameType {}
