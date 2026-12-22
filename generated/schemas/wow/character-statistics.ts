@@ -8,8 +8,9 @@ const baseEffectiveStatSchema = z.strictObject({
 });
 
 const ratingSchema = z.strictObject({
+  rating: z.number().optional(),
   rating_bonus: z.number(),
-  rating_normalized: z.number(),
+  rating_normalized: z.number().optional(),
   value: z.number().optional(),
 });
 

@@ -51,7 +51,8 @@ interface BaseEffectiveStat {
 }
 
 interface Rating {
+  rating?: number;
   rating_bonus: number;
-  rating_normalized: number;
+  rating_normalized?: number;
   value?: number;
 }
