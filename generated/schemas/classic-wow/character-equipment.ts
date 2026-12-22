@@ -7,6 +7,7 @@ import {
   nameIdKeySchema,
   nameIdSchema,
   nameTypeSchema,
+  nonNeutralFactionSchema,
   nullishNameIdKeySchema,
   nullishNameTypeSchema,
   responseBaseSchema,
@@ -107,6 +108,11 @@ const weaponSchema = z.strictObject({
   dps: displayStringValueSchema,
 });
 
+const factionRequirementSchema = z.strictObject({
+  display_string: z.string(),
+  value: nonNeutralFactionSchema,
+});
+
 const itemElementSchema = z.strictObject({
   is_equipped: z.boolean().optional(),
   item: nullishNameIdKeySchema,
@@ -137,6 +143,7 @@ const setSchema = z.strictObject({
 });
 
 const requirementsSchema = z.strictObject({
+  faction: factionRequirementSchema.optional(),
   level: displayStringValueSchema.optional(),
   playable_classes: playableClassesSchema.optional(),
   reputation: reputationRequirementSchema.optional(),

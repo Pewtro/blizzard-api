@@ -5,6 +5,7 @@ import type {
   NameId,
   NameIdKey,
   NameType,
+  NonNeutralFaction,
   NullishNameIdKey,
   NullishNameType,
   ResponseBase,
@@ -94,6 +95,11 @@ interface EquippedItem {
   weapon?: Weapon;
 }
 
+interface FactionRequirement {
+  display_string: string;
+  value: NonNeutralFaction;
+}
+
 interface ItemElement {
   is_equipped?: boolean;
   item: NullishNameIdKey;
@@ -118,6 +124,7 @@ interface ReputationRequirement {
 }
 
 interface Requirements {
+  faction?: FactionRequirement;
   level?: DisplayStringValue;
   playable_classes?: PlayableClasses;
   reputation?: ReputationRequirement;
