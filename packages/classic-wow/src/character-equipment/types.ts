@@ -51,7 +51,7 @@ interface Enchantment {
   display_string?: null | string;
   enchantment_id: number;
   enchantment_slot: EnchantmentSlot;
-  source_item?: NameIdKey;
+  source_item?: NullishNameIdKey;
   spell?: { description: string; spell: NameIdKey };
 }
 

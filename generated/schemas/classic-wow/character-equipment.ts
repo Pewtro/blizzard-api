@@ -57,7 +57,7 @@ const enchantmentSchema = z.strictObject({
   display_string: z.string().optional().nullable(),
   enchantment_id: z.number(),
   enchantment_slot: enchantmentSlotSchema,
-  source_item: nameIdKeySchema.optional(),
+  source_item: nullishNameIdKeySchema.optional(),
   spell: z
     .strictObject({
       description: z.string(),
