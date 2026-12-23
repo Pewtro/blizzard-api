@@ -68,7 +68,7 @@ const specializationSchema = z.strictObject({
 
 export const characterSpecializationsSummaryResponseSchema = responseBaseSchema.extend({
   active_hero_talent_tree: nameIdKeySchema.optional(),
-  active_specialization: nameIdKeySchema,
+  active_specialization: nameIdKeySchema.optional(),
   character: characterSchema,
-  specializations: z.array(specializationSchema),
+  specializations: z.array(specializationSchema).optional(),
 });

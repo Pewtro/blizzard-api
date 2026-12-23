@@ -2,9 +2,9 @@ import type { Character, IdKey, KeyBase, NameIdKey, ResponseBase } from '@blizza
 
 export interface CharacterSpecializationsSummaryResponse extends ResponseBase {
   active_hero_talent_tree?: NameIdKey;
-  active_specialization: NameIdKey;
+  active_specialization?: NameIdKey;
   character: Character;
-  specializations: Array<Specialization>;
+  specializations?: Array<Specialization>;
 }
 
 interface Loadout {
