@@ -5,11 +5,11 @@ import { characterReferenceSchema } from './shared';
 
 export const characterCompletedQuestsResponseSchema = responseBaseSchema.extend({
   character: characterReferenceSchema,
-  quests: z.array(nameIdKeySchema),
+  quests: z.array(nameIdKeySchema).optional(),
 });
 
 export const characterQuestsResponseSchema = responseBaseSchema.extend({
   character: characterReferenceSchema,
   completed: hrefSchema,
-  in_progress: z.array(nameIdKeySchema),
+  in_progress: z.array(nameIdKeySchema).optional(),
 });

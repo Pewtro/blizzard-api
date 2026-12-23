@@ -7,7 +7,7 @@ import type { CharacterReference } from '../shared/types';
  */
 export interface CharacterCompletedQuestsResponse extends ResponseBase {
   character: CharacterReference;
-  quests: Array<NameIdKey>;
+  quests?: Array<NameIdKey>;
 }
 
 /**
@@ -17,5 +17,5 @@ export interface CharacterCompletedQuestsResponse extends ResponseBase {
 export interface CharacterQuestsResponse extends ResponseBase {
   character: CharacterReference;
   completed: Href;
-  in_progress: Array<NameIdKey>;
+  in_progress?: Array<NameIdKey>;
 }
