@@ -37,7 +37,7 @@ interface SelectedTalent {
 
 interface Specialization {
   glyphs?: Array<NameIdKey>;
-  loadouts: Array<Loadout>;
+  loadouts?: Array<Loadout>;
   pvp_talent_slots?: Array<PvpTalentSlot>;
   specialization: NameIdKey;
 }

@@ -61,7 +61,7 @@ const loadoutSchema = z.strictObject({
 
 const specializationSchema = z.strictObject({
   glyphs: z.array(nameIdKeySchema).optional(),
-  loadouts: z.array(loadoutSchema),
+  loadouts: z.array(loadoutSchema).optional(),
   pvp_talent_slots: z.array(pvpTalentSlotSchema).optional(),
   specialization: nameIdKeySchema,
 });
