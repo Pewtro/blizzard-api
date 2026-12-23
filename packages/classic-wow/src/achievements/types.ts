@@ -87,7 +87,7 @@ export interface AchievementResponse extends NullishNameId, ResponseBase {
   prerequisite_achievement?: NullishNameIdKey;
   requirements?: { faction: Faction };
   reward_description?: null | string;
-  reward_item?: NameIdKey;
+  reward_item?: NullishNameIdKey;
 }
 
 interface Operator extends NameType {

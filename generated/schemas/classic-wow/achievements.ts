@@ -80,5 +80,5 @@ export const achievementResponseSchema = nullishNameIdSchema.extend(responseBase
     })
     .optional(),
   reward_description: z.string().optional().nullable(),
-  reward_item: nameIdKeySchema.optional(),
+  reward_item: nullishNameIdKeySchema.optional(),
 });
