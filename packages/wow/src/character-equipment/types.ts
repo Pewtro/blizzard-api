@@ -80,7 +80,7 @@ interface Enchantment {
   display_string: string;
   enchantment_id: number;
   enchantment_slot: EnchantmentSlot;
-  source_item?: NameIdKey;
+  source_item?: NullishNameIdKey;
   spell?: EnchantmentSpell;
 }
 
