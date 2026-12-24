@@ -16,7 +16,7 @@ export interface CharacterCollectionsIndexResponse extends ResponseBase {
 }
 
 export interface CharacterHeirloomsCollectionSummaryResponse extends ResponseBase {
-  heirlooms: Array<Heirloom>;
+  heirlooms?: Array<Heirloom>;
 }
 
 export interface CharacterMountsCollectionSummaryResponse extends ResponseBase {

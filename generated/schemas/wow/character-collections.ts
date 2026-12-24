@@ -60,7 +60,7 @@ export const characterCollectionDecorResponseSchema = responseBaseSchema.extend(
 });
 
 export const characterHeirloomsCollectionSummaryResponseSchema = responseBaseSchema.extend({
-  heirlooms: z.array(heirloomSchema),
+  heirlooms: z.array(heirloomSchema).optional(),
 });
 
 export const characterMountsCollectionSummaryResponseSchema = responseBaseSchema.extend({
