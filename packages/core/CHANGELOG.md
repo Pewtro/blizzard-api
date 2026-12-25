@@ -1,5 +1,11 @@
 # @blizzard-api/core
 
+## 4.6.0
+
+### Minor Changes
+
+- 9d7fd16: Add a non-neutral faction interface for usability in World of Warcraft game packages
+
 ## 4.5.3
 
 ### Patch Changes

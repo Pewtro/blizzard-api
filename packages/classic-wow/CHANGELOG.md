@@ -1,5 +1,28 @@
 # @blizzard-api/classic-wow
 
+## 4.5.0
+
+### Minor Changes
+
+- d792ca1: Add faction as a possible requirement for equipping an item
+- dfaeb1e: Properly lower-case various slugs passed into the final API path
+- 1e382b2: Add reputation as a possible equipped item requirement
+- 549d4e1: Add skill, usually profession, as an optionial requirement to equip an item
+- f94cdb4: Add second_item and second_item_modified_appearance_id to transmog for character equipment
+
+### Patch Changes
+
+- bd2522a: Mark item spell descriptions as nullable
+- e131045: Mark item names in a set as nullable
+- ded36b1: Mark item and item_set names as nullable
+- 4b9d10e: Mark binding as optional for an equipped item
+- 0c1ab60: Make level optional for equipped item requirements
+- df74f0b: Mark power_type name in character statistics as optional
+- 867307c: Mark reward_item from an achievement as having nullable names
+- fddd35a: Mark source_item for enchantments as having nullable names
+- Updated dependencies [9d7fd16]
+  - @blizzard-api/core@4.6.0
+
 ## 4.4.0
 
 ### Minor Changes

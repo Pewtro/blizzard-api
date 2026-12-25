@@ -1,5 +1,50 @@
 # @blizzard-api/wow
 
+## 4.4.0
+
+### Minor Changes
+
+- dcc45a5: Add optional level to skill requirement for items
+- dfaeb1e: Properly lower-case various slugs passed into the final API path
+- a64def4: Add movement_speed and stagger as possible statistics a character can have
+- dcc45a5: Add playable_specializations to an equipped item requirement
+- 9ed9128: Add spell as an optional property on enchantments
+- 6121da1: Add optional rating to each character statistic and mark rating_normalized as optional
+- cdea4de: Add optional charges property to equipped items
+- 51cf52e: Add corruption to character statistics as an optional property
+- 549d4e1: Add skill, usually profession, as an optionial requirement to equip an item
+- e254423: Add ability as a possible item requirement
+- fcd42ad: Add optional socket_bonus to equipped_items
+- dcc45a5: Add artifact_xp, azerite_details and legacy to equipped item details
+
+### Patch Changes
+
+- bd2522a: Mark item spell descriptions as nullable
+- baa1185: Mark journal spell names as nullable
+- fdb7f78: Mark decors as optional for a character collection
+- ab145e3: Mark spell names attached to items as having nullable names
+- fe404e3: Mark selected_class_talent_tree and selected_spec_talent_tree as optional in a character-specialization loadout
+- 73c74d6: Mark spell tooltip descriptions in character specializations as nullable
+- c31bdd7: Mark effects on a set for equipped items as optional
+- 2cd5f28: Mark active_spec in the character appearance response optional
+- a64def4: Mark all ratings as having optional value
+- 6e05a9e: Mark level for an equipped item as optional
+- e602461: Mark decor source achievements as having nullable names
+- 75bef0c: Mark some azerite_details properties as optional
+- e8bd839: Mark active_specialization and specializations as optional for character specializations
+- b188968: Mark source_item for enchantments as having nullable names
+- ad8ecb5: Mark heirlooms as optional in character collection heirloom endpoint
+- d1bb738: Mark talent and spell names in tooltips as nullable for character specializations
+- f2b569b: Equipped item sets legacy can now be a string as well as a boolean
+- f4dfb84: Narrow the faction type used as requirement for equipping items
+- eb740f4: Mark in_progress quests as optional
+- 0ed535d: Mark next_achievement as having a nullable name
+- 9b6a6cc: Mark a specialization loadout as optional
+- 27f5b34: Mark spell names in talent overrides_spell as optional
+- 848fc8f: Mark decor_collected as optional
+- Updated dependencies [9d7fd16]
+  - @blizzard-api/core@4.6.0
+
 ## 4.3.1
 
 ### Patch Changes

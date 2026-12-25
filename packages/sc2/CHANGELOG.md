@@ -1,5 +1,12 @@
 # @blizzard-api/sc2
 
+## 3.2.10
+
+### Patch Changes
+
+- Updated dependencies [9d7fd16]
+  - @blizzard-api/core@4.6.0
+
 ## 3.2.9
 
 ### Patch Changes

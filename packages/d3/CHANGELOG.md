@@ -1,5 +1,16 @@
 # @blizzard-api/d3
 
+## 3.2.0
+
+### Minor Changes
+
+- dfaeb1e: Properly lower-case various slugs passed into the final API path
+
+### Patch Changes
+
+- Updated dependencies [9d7fd16]
+  - @blizzard-api/core@4.6.0
+
 ## 3.1.12
 
 ### Patch Changes
