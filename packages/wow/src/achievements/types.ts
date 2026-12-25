@@ -1,4 +1,13 @@
-import type { Faction, IdKey, MediaAsset, NameId, NameIdKey, NameType, ResponseBase } from '@blizzard-api/core';
+import type {
+  Faction,
+  IdKey,
+  MediaAsset,
+  NameId,
+  NameIdKey,
+  NameType,
+  NullishNameIdKey,
+  ResponseBase,
+} from '@blizzard-api/core';
 
 /**
  * Interface for a response from the achievement category index endpoint.
@@ -73,7 +82,7 @@ export interface AchievementResponse extends NameId, ResponseBase {
   guild_reward_items?: Array<NameIdKey>;
   is_account_wide: boolean;
   media: IdKey;
-  next_achievement?: NameIdKey;
+  next_achievement?: NullishNameIdKey;
   points: number;
   prerequisite_achievement?: NameIdKey;
   requirements?: { faction: Faction };

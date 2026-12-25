@@ -8,6 +8,7 @@ import {
   nameIdKeySchema,
   nameIdSchema,
   nameTypeSchema,
+  nullishNameIdKeySchema,
   responseBaseSchema,
 } from '../core';
 
@@ -70,7 +71,7 @@ export const achievementResponseSchema = nameIdSchema.extend(responseBaseSchema.
   guild_reward_items: z.array(nameIdKeySchema).optional(),
   is_account_wide: z.boolean(),
   media: idKeySchema,
-  next_achievement: nameIdKeySchema.optional(),
+  next_achievement: nullishNameIdKeySchema.optional(),
   points: z.number(),
   prerequisite_achievement: nameIdKeySchema.optional(),
   requirements: z
