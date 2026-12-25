@@ -56,7 +56,7 @@ const slotSchema = z.strictObject({
 });
 
 export const characterCollectionDecorResponseSchema = responseBaseSchema.extend({
-  decor_collected: z.array(decorItemSchema),
+  decor_collected: z.array(decorItemSchema).optional(),
 });
 
 export const characterHeirloomsCollectionSummaryResponseSchema = responseBaseSchema.extend({

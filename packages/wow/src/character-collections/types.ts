@@ -2,7 +2,7 @@ import type { Character, Href, IdKey, NameIdKey, NameType, ResponseBase } from '
 import type { PetQuality, PetStats } from '../shared/types';
 
 export interface CharacterCollectionDecorResponse extends ResponseBase {
-  decor_collected: Array<DecorItem>;
+  decor_collected?: Array<DecorItem>;
 }
 
 export interface CharacterCollectionsIndexResponse extends ResponseBase {
