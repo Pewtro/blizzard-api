@@ -135,7 +135,7 @@ export class BlizzardApiClient {
       'Battlenet-Namespace'?: string;
       'Content-Type': 'application/json';
     };
-    searchParams: Record<string, unknown> & { locale: ReturnType<typeof getBlizzardApi>['locale'] };
+    searchParams: Record<string, unknown> & { locale: string };
   } {
     const config = { ...this.defaults, ...options };
     const resourceToken = 'token' in resource && typeof resource.token === 'string' ? resource.token : undefined;
@@ -161,6 +161,9 @@ export class BlizzardApiClient {
       }
     }
 
+    const resourceLocale = parameters.locale;
+    const locale = options?.locale ?? (typeof resourceLocale === 'string' ? resourceLocale : endpoint.locale);
+
     return {
       headers: {
         ...namespace,
@@ -169,7 +172,7 @@ export class BlizzardApiClient {
       },
       searchParams: {
         ...parameters,
-        locale: endpoint.locale,
+        locale,
       },
     };
   }

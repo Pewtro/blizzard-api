@@ -185,6 +185,20 @@ describe('client request behavior', () => {
     expect(config.headers.Authorization).toBe('Bearer user-token');
   });
 
+  test('should prefer a resource locale over the client default locale', () => {
+    const client = createClient(vitest.fn());
+    const config = client.getRequestConfig({ parameters: { locale: 'de_DE' }, path: 'test' });
+
+    expect(config.searchParams.locale).toBe('de_DE');
+  });
+
+  test('should prefer a per-request locale over a resource locale', () => {
+    const client = createClient(vitest.fn());
+    const config = client.getRequestConfig({ parameters: { locale: 'de_DE' }, path: 'test' }, { locale: 'pt_BR' });
+
+    expect(config.searchParams.locale).toBe('pt_BR');
+  });
+
   test('should create an isolated client scoped to a user token', () => {
     const client = createClient(vitest.fn());
     const userClient = client.withUserToken('user-token');
