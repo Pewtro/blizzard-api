@@ -33,7 +33,7 @@ const memberSchema = z.strictObject({
 export const characterMythicKeystoneProfileIndexResponseSchema = responseBaseSchema.extend({
   character: characterSchema,
   current_period: currentPeriodSchema,
-  seasons: z.array(idKeySchema),
+  seasons: z.array(idKeySchema).optional(),
 });
 
 const bestRunSchema = z.strictObject({

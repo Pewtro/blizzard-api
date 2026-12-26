@@ -3,7 +3,7 @@ import type { Character, Color, IdKey, NameId, NameIdKey, Realm, ResponseBase } 
 export interface CharacterMythicKeystoneProfileIndexResponse extends ResponseBase {
   character: Character;
   current_period: CurrentPeriod;
-  seasons: Array<IdKey>;
+  seasons?: Array<IdKey>;
 }
 
 export interface CharacterMythicKeystoneSeasonDetailsResponse extends ResponseBase {
