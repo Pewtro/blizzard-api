@@ -164,6 +164,11 @@ interface NameDescription {
   display_string: string;
 }
 
+interface OptionalNameType {
+  name?: string;
+  type: string;
+}
+
 interface PlayableClassRaceSpec {
   display_string: string;
   links: Array<NameIdKey>;
@@ -216,7 +221,7 @@ interface Socket {
   display_string?: string;
   item?: NameIdKey;
   media?: IdKey;
-  socket_type: NameType;
+  socket_type: OptionalNameType;
 }
 
 interface Spell {

@@ -92,15 +92,6 @@ const sellPriceSchema = z.strictObject({
   value: z.number(),
 });
 
-const socketSchema = z.strictObject({
-  context: z.number().optional(),
-  display_color: colorSchema.optional(),
-  display_string: z.string().optional(),
-  item: nameIdKeySchema.optional(),
-  media: idKeySchema.optional(),
-  socket_type: nameTypeSchema,
-});
-
 const spellSchema = z.strictObject({
   description: z.string().nullable(),
   display_color: colorSchema.optional(),
@@ -150,6 +141,11 @@ const itemElementSchema = z.strictObject({
   item: nameIdKeySchema,
 });
 
+const optionalNameTypeSchema = z.strictObject({
+  name: z.string().optional(),
+  type: z.string(),
+});
+
 const playableClassRaceSpecSchema = z.strictObject({
   display_string: z.string(),
   links: z.array(nameIdKeySchema),
@@ -178,6 +174,15 @@ const setSchema = z.strictObject({
   item_set: nameIdKeySchema,
   items: z.array(itemElementSchema),
   legacy: z.union([z.boolean(), z.string()]).optional(),
+});
+
+const socketSchema = z.strictObject({
+  context: z.number().optional(),
+  display_color: colorSchema.optional(),
+  display_string: z.string().optional(),
+  item: nameIdKeySchema.optional(),
+  media: idKeySchema.optional(),
+  socket_type: optionalNameTypeSchema,
 });
 
 const azeriteEssenceSchema = z.strictObject({
