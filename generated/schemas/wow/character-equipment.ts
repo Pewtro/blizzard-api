@@ -78,7 +78,7 @@ const armorSchema = z.strictObject({
 });
 
 const enchantmentSchema = z.strictObject({
-  display_string: z.string(),
+  display_string: z.string().optional(),
   enchantment_id: z.number(),
   enchantment_slot: enchantmentSlotSchema,
   source_item: nullishNameIdKeySchema.optional(),
