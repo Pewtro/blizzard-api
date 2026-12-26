@@ -45,7 +45,7 @@ const loadoutSchema = z.strictObject({
       }),
     )
     .optional(),
-  selected_class_talents: z.array(selectedTalentSchema),
+  selected_class_talents: z.array(selectedTalentSchema).optional(),
   selected_hero_talent_tree: nameIdKeySchema.optional(),
   selected_hero_talents: z.array(selectedTalentSchema).optional(),
   selected_spec_talent_tree: keyBaseSchema

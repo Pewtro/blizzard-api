@@ -10,7 +10,7 @@ export interface CharacterSpecializationsSummaryResponse extends ResponseBase {
 interface Loadout {
   is_active: boolean;
   selected_class_talent_tree?: KeyBase & { name: string };
-  selected_class_talents: Array<SelectedTalent>;
+  selected_class_talents?: Array<SelectedTalent>;
   selected_hero_talent_tree?: NameIdKey;
   selected_hero_talents?: Array<SelectedTalent>;
   selected_spec_talent_tree?: KeyBase & { name: string };
