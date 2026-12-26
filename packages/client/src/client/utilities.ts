@@ -25,7 +25,9 @@ export const clampMaxAttempts = (maxAttempts?: number): number => {
  * @param options The client options. See {@link ClientOptions}.
  * @returns The options to hand to ky as `retry`.
  */
-export const getRetryOptions = (options: ClientOptions): RetryOptions => {
+export const getRetryOptions = (
+  options: Pick<ClientOptions, 'kyOptions' | 'maxAttempts' | 'retryOnRateLimit'>,
+): RetryOptions => {
   const { kyOptions, retryOnRateLimit = true } = options;
   if (kyOptions?.retry === false) {
     return { limit: 0 };

@@ -1,7 +1,7 @@
 import type { Resource } from '@blizzard-api/core';
 import { describe, expect, test, vitest } from 'vitest';
 import { BlizzardApiClient } from './client';
-import type { ClientOptions } from './types';
+import type { ClientOptions, ClientOptionsOverrides } from './types';
 
 /**
  * A client whose requests never leave the process, and whose retries are
@@ -10,7 +10,7 @@ import type { ClientOptions } from './types';
  * @param options Additional client options to merge in.
  * @returns A configured client.
  */
-const createClient = (fetchMock: NonNullable<ClientOptions['kyOptions']>['fetch'], options?: Partial<ClientOptions>) =>
+const createClient = (fetchMock: NonNullable<ClientOptions['kyOptions']>['fetch'], options?: ClientOptionsOverrides) =>
   new BlizzardApiClient({
     key: 'key',
     origin: 'eu',
@@ -61,6 +61,32 @@ const createUrlRecordingFetch = (body: unknown) => {
 };
 
 describe('client request behavior', () => {
+  test('should allow known locales from the map for any origin', () => {
+    const validOptions: ClientOptions = { key: 'key', locale: 'en_US', origin: 'us', secret: 'secret' };
+    expect(validOptions.locale).toBe('en_US');
+
+    const crossRegionLocaleOptions: ClientOptions = {
+      key: 'key',
+      locale: 'de_DE',
+      origin: 'us',
+      secret: 'secret',
+    };
+    expect(crossRegionLocaleOptions.locale).toBe('de_DE');
+
+    const invalidLocaleOptions: ClientOptions = {
+      key: 'key',
+      // @ts-expect-error Locale values must exist in the region-locale map
+      locale: 'xx_XX',
+      origin: 'us',
+      secret: 'secret',
+    };
+    expect(invalidLocaleOptions.locale).toBe('xx_XX');
+
+    // @ts-expect-error Locale values must exist in the region-locale map
+    const invalidOverride: ClientOptionsOverrides = { locale: 'xx_XX', origin: 'us' };
+    expect(invalidOverride.locale).toBe('xx_XX');
+  });
+
   test.each([1, 2, 3, 5])('should make exactly %i attempts when rate limited', async (maxAttempts) => {
     const { attempts, fetchMock } = createFetch(429);
     const client = createClient(fetchMock, { maxAttempts });

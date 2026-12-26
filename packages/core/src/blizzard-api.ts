@@ -12,6 +12,15 @@ const _regionLocaleMap = {
 } as const satisfies Record<Origins, Array<Locales>>;
 
 /**
+ * A locale type that suggests known values while allowing other locale strings.
+ * @param KnownLocale The locales documented for the origin.
+ */
+/**
+ * The locale values listed in the region-locale map.
+ */
+export type SupportedLocales = (typeof _regionLocaleMap)[Origins][number];
+
+/**
  * A record of Blizzard API configurations by region.
  */
 interface BlizzardApiByRegion {
@@ -59,8 +68,8 @@ const endpoints: BlizzardApiByRegion = {
  */
 interface BlizzardApi<T extends Origins> {
   hostname: BlizzardApiDefault<Origins>['hostname'];
-  locale: (typeof _regionLocaleMap)[T][number];
-  origin: Origins;
+  locale: SupportedLocales;
+  origin: T;
 }
 
 /**
@@ -75,10 +84,7 @@ interface BlizzardApi<T extends Origins> {
  * console.log(api.locale); // 'en_US'
  * console.log(api.origin); // 'us'
  */
-export function getBlizzardApi<T extends Origins>(
-  origin: T,
-  locale?: (typeof _regionLocaleMap)[typeof origin][number],
-): BlizzardApi<typeof origin> {
+export function getBlizzardApi<T extends Origins>(origin: T, locale?: SupportedLocales): BlizzardApi<T> {
   const endpoint = endpoints[origin];
 
   return {

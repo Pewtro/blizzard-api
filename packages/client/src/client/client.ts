@@ -1,17 +1,28 @@
 import { stringify } from 'node:querystring';
 import { getBlizzardApi } from '@blizzard-api/core';
-import type { Locales, Origins, Resource } from '@blizzard-api/core';
+import type { Origins, Resource, SupportedLocales } from '@blizzard-api/core';
 import ky from 'ky';
 import type {
   AccessToken,
   AccessTokenRequestArguments,
   ClientOptions,
+  ClientOptionsOverrides,
   ValidateAccessTokenArguments,
   ValidateAccessTokenResponse,
 } from './types';
 import { clampMaxAttempts, getRetryOptions, validateClientOptions } from './utilities';
 
 const tokenRefreshCancellationHandlers = new WeakMap<object, () => void>();
+
+interface ClientDefaults {
+  key: string;
+  locale: SupportedLocales;
+  maxAttempts: number;
+  origin: Origins;
+  retryOnRateLimit: boolean;
+  secret: string;
+  token?: string;
+}
 
 /**
  * Get the OAuth host for a Blizzard region.
@@ -42,15 +53,7 @@ export const setTokenRefreshCancellationHandler = (client: object, handler: () =
  * });
  */
 export class BlizzardApiClient {
-  public defaults: {
-    key: string;
-    locale: Locales;
-    maxAttempts: number;
-    origin: Origins;
-    retryOnRateLimit: boolean;
-    secret: string;
-    token?: string;
-  };
+  public defaults: ClientDefaults;
 
   private readonly defaultKyOptions: ClientOptions['kyOptions'];
 
@@ -125,7 +128,7 @@ export class BlizzardApiClient {
    */
   public getRequestConfig<T, Protected extends boolean = false>(
     resource: Resource<T, object, Protected>,
-    options?: Partial<ClientOptions>,
+    options?: ClientOptionsOverrides,
   ): {
     headers: Record<string, string> & {
       Authorization: `Bearer ${string}`;
@@ -179,7 +182,7 @@ export class BlizzardApiClient {
    */
   public getRequestUrl<T, Protected extends boolean = false>(
     resource: Resource<T, object, Protected>,
-    options?: Partial<ClientOptions>,
+    options?: ClientOptionsOverrides,
   ) {
     const config = { ...this.defaults, ...options };
     const endpoint = getBlizzardApi(config.origin, config.locale);
@@ -216,7 +219,7 @@ export class BlizzardApiClient {
    */
   public async sendRequest<T, Protected extends boolean = false>(
     resource: Resource<T, object, Protected>,
-    options?: Partial<ClientOptions>,
+    options?: ClientOptionsOverrides,
   ): Promise<T | undefined> {
     const url = new URL(this.getRequestUrl(resource, options));
     const config = this.getRequestConfig(resource, options);
@@ -233,9 +236,9 @@ export class BlizzardApiClient {
       },
       //Set after the spread so that per request options can lower the retry limit or opt out of retrying, rather than silently falling back to the defaults.
       retry: getRetryOptions({
-        ...this.defaults,
-        ...options,
         kyOptions: { ...this.defaultKyOptions, ...options?.kyOptions },
+        maxAttempts: options?.maxAttempts ?? this.defaults.maxAttempts,
+        retryOnRateLimit: options?.retryOnRateLimit ?? this.defaults.retryOnRateLimit,
       }),
     });
 

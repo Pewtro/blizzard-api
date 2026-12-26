@@ -1,4 +1,4 @@
-import type { Locales, Origins } from '@blizzard-api/core';
+import type { Origins, SupportedLocales } from '@blizzard-api/core';
 import type { Options as KyOptionsFromKy } from 'ky';
 
 /** Ky options with the familiar `retry: false` shorthand supported by this client. */
@@ -53,16 +53,24 @@ export interface AccessTokenRequestArguments {
  *  token: 'access'
  * };
  */
-export interface ClientOptions {
+interface SharedClientOptions {
   key: string; // The client ID.
   kyOptions?: KyOptions; // The options to pass to the ky client.
-  locale?: Locales; // The locale of the Blizzard API.
   maxAttempts?: number; // The total number of attempts for a request, including the initial one.
-  origin: Origins; // The region of the Blizzard API.
   retryOnRateLimit?: boolean; // Retry requests automatically after 429 rate-limit responses. Overrides `kyOptions.retry`.
   secret: string; // The client secret.
   token?: string; // The access token.
 }
+
+/**
+ * Client configuration with locale suggestions from the region-locale map.
+ */
+export type ClientOptions = SharedClientOptions & { locale?: SupportedLocales; origin: Origins };
+
+/**
+ * Per-request overrides with locale suggestions from the region-locale map.
+ */
+export type ClientOptionsOverrides = Partial<ClientOptions>;
 
 /**
  * Validate an access token.
