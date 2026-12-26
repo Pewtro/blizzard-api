@@ -191,6 +191,31 @@ describe('createBlizzardApiClient', () => {
     ).rejects.toThrow('callback exploded');
   });
 
+  test('should surface a rejected asynchronous onTokenRefresh callback to the caller', async ({ expect }) => {
+    await expect(
+      createBlizzardApiClient(options, () => Promise.reject(new Error('async callback exploded'))),
+    ).rejects.toThrow('async callback exploded');
+  });
+
+  test('should retry a background refresh after the asynchronous callback fails', async ({ expect }) => {
+    const onTokenRefresh = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('async callback failed'))
+      .mockResolvedValueOnce(undefined);
+
+    await createBlizzardApiClient(options, onTokenRefresh);
+    expect(onTokenRefresh).toHaveBeenCalledTimes(1);
+
+    await fire(0);
+    expect(onTokenRefresh).toHaveBeenCalledTimes(2);
+    expect(scheduled[1]?.delay).toBe(RETRY_DELAY_MS);
+
+    await fire(1);
+    expect(onTokenRefresh).toHaveBeenCalledTimes(3);
+    expect(scheduled[2]?.delay).toBe(86_399_000 - REFRESH_BUFFER_MS);
+  });
+
   test('should keep refreshing after a background refresh fails', async ({ expect }) => {
     refreshAccessToken
       .mockResolvedValueOnce({ access_token: 'first', expires_in: 86_399 })

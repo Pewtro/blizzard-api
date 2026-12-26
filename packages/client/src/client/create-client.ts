@@ -39,12 +39,12 @@ const getRefreshDelayFromExpiry = (expiryInSeconds: number): number =>
 /**
  * Create a new Blizzard API client.
  * @param options Client options, see {@link ClientOptions} & https://develop.battle.net/documentation/guides/getting-started
- * @param onTokenRefresh Callback function to handle token refresh. If set to `true`, the client will automatically refresh the token. If set to `false`, the client will not refresh the token. If set to a function, the function will be called with the new token.
+ * @param onTokenRefresh Callback function to handle token refresh. If set to `true`, the client will automatically refresh the token. If set to `false`, the client will not refresh the token. If set to a function, the function will be called with the new token and awaited if it returns a promise.
  * @returns A new Blizzard API client.
  */
 export const createBlizzardApiClient = async (
   options: ClientOptions,
-  onTokenRefresh: ((token: AccessToken) => void) | boolean = true,
+  onTokenRefresh: ((token: AccessToken) => Promise<void> | void) | boolean = true,
 ): Promise<BlizzardApiClient> => {
   const { token } = options;
   validateClientOptions(options);
@@ -86,7 +86,7 @@ export const createBlizzardApiClient = async (
     const response = await client.refreshAccessToken();
 
     if (typeof onTokenRefresh === 'function') {
-      onTokenRefresh(response);
+      await onTokenRefresh(response);
     }
 
     if (isRefreshCancelled) {
