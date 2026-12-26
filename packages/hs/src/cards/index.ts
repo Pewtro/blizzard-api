@@ -31,27 +31,27 @@ export function cardSearch(options: CardSearchParameters): Resource<CardSearchRe
   let manaCost: string | undefined;
   let tier: string | undefined;
 
-  if (options.attack) {
+  if (options.attack !== undefined) {
     attack = Array.isArray(options.attack) ? options.attack.join(',') : String(options.attack);
   }
-  if (options.defaultMercenary) {
+  if (options.defaultMercenary !== undefined) {
     defaultMercenary = Array.isArray(options.defaultMercenary)
       ? options.defaultMercenary.join(',')
       : String(options.defaultMercenary);
   }
-  if (options.health) {
+  if (options.health !== undefined) {
     health = Array.isArray(options.health) ? options.health.join(',') : String(options.health);
   }
-  if (options.mercenaryId) {
+  if (options.mercenaryId !== undefined) {
     mercenaryId = Array.isArray(options.mercenaryId) ? options.mercenaryId.join(',') : String(options.mercenaryId);
   }
-  if (options.collectible) {
+  if (options.collectible !== undefined) {
     collectible = collectibleMapping[options.collectible];
   }
-  if (options.manaCost) {
+  if (options.manaCost !== undefined) {
     manaCost = Array.isArray(options.manaCost) ? options.manaCost.join(',') : String(options.manaCost);
   }
-  if (options.tier) {
+  if (options.tier !== undefined) {
     tier = Array.isArray(options.tier) ? options.tier.join(',') : String(options.tier);
   }
 

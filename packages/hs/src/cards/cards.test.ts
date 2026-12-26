@@ -52,6 +52,24 @@ describe('cardSearch', () => {
     expect(result.path).toBe('hearthstone/cards');
   });
 
+  test('should preserve zero-valued filters', () => {
+    const result = cardSearch({
+      attack: 0,
+      defaultMercenary: 0,
+      health: 0,
+      manaCost: 0,
+      mercenaryId: 0,
+    });
+
+    expect(result.parameters).toMatchObject({
+      attack: '0',
+      defaultMercenary: '0',
+      health: '0',
+      manaCost: '0',
+      mercenaryId: '0',
+    });
+  });
+
   test('should handle undefined values correctly', () => {
     const options: CardSearchParameters = {};
     const result = cardSearch(options);
