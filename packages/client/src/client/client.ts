@@ -7,6 +7,7 @@ import type {
   AccessTokenRequestArguments,
   ClientOptions,
   ClientOptionsOverrides,
+  KyOptions,
   ValidateAccessTokenArguments,
   ValidateAccessTokenResponse,
 } from './types';
@@ -31,6 +32,53 @@ interface ClientDefaults {
  */
 const getOAuthHost = (origin: Origins): string =>
   origin === 'cn' ? 'https://oauth.battlenet.com.cn' : 'https://oauth.battle.net';
+
+/**
+ * Normalize Ky header inputs while retaining undefined deletion markers.
+ * @param headers The per-request headers.
+ * @returns Header entries with their names and values.
+ */
+const getHeaderEntries = (headers: NonNullable<KyOptions['headers']>): Iterable<[string, string | undefined]> => {
+  if (headers instanceof Headers) {
+    return headers.entries();
+  }
+
+  if (Array.isArray(headers)) {
+    return new Headers(headers).entries();
+  }
+
+  return Object.entries(headers as Record<string, string | undefined>);
+};
+
+/**
+ * Merge the client's request headers with per-request Ky headers.
+ *
+ * Header names are case-insensitive, and Ky accepts `Headers`, tuple arrays,
+ * and records with `undefined` deletion markers.
+ * @param baseHeaders The headers required by the client.
+ * @param overrides Per-request headers supplied through Ky options.
+ * @returns A normalized record for Ky to merge with its configured headers.
+ */
+const mergeRequestHeaders = (
+  baseHeaders: Record<string, string>,
+  overrides?: KyOptions['headers'],
+): Record<string, string | undefined> => {
+  const mergedHeaders = new Map<string, string | undefined>();
+
+  for (const [name, value] of Object.entries(baseHeaders)) {
+    mergedHeaders.set(name.toLowerCase(), value);
+  }
+
+  if (overrides !== undefined) {
+    const isHeadersInstance = overrides instanceof Headers;
+
+    for (const [name, value] of getHeaderEntries(overrides)) {
+      mergedHeaders.set(name.toLowerCase(), isHeadersInstance && value === 'undefined' ? undefined : value);
+    }
+  }
+
+  return Object.fromEntries(mergedHeaders);
+};
 
 /**
  * Register the automatic token refresh cancellation handler for a client.
@@ -233,10 +281,7 @@ export class BlizzardApiClient {
 
     const response = await this.ky.get<T>(url, {
       ...options?.kyOptions,
-      headers: {
-        ...config.headers,
-        ...options?.kyOptions?.headers,
-      },
+      headers: mergeRequestHeaders(config.headers, options?.kyOptions?.headers),
       //Set after the spread so that per request options can lower the retry limit or opt out of retrying, rather than silently falling back to the defaults.
       retry: getRetryOptions({
         kyOptions: { ...this.defaultKyOptions, ...options?.kyOptions },

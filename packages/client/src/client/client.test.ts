@@ -199,6 +199,50 @@ describe('client request behavior', () => {
     expect(config.searchParams.locale).toBe('pt_BR');
   });
 
+  test('should preserve per-request headers supplied as a Headers instance', async () => {
+    const requests: Array<Request> = [];
+    const fetchMock = vitest.fn((request: Request) => {
+      requests.push(request);
+      return Promise.resolve(Response.json({ ok: true }));
+    });
+    const client = createClient(fetchMock);
+
+    await client.sendRequest(
+      { path: 'test' },
+      { kyOptions: { headers: new Headers({ authorization: 'Bearer request', 'x-custom': 'present' }) } },
+    );
+
+    expect(requests[0]?.headers.get('x-custom')).toBe('present');
+    expect(requests[0]?.headers.get('authorization')).toBe('Bearer request');
+  });
+
+  test('should preserve per-request headers supplied as a tuple array', async () => {
+    const requests: Array<Request> = [];
+    const fetchMock = vitest.fn((request: Request) => {
+      requests.push(request);
+      return Promise.resolve(Response.json({ ok: true }));
+    });
+    const client = createClient(fetchMock);
+
+    await client.sendRequest({ path: 'test' }, { kyOptions: { headers: [['x-custom', 'present']] as const } });
+
+    expect(requests[0]?.headers.get('x-custom')).toBe('present');
+    expect(requests[0]?.headers.get('authorization')).toBe('Bearer access');
+  });
+
+  test('should keep undefined per-request headers as deletion markers', async () => {
+    const requests: Array<Request> = [];
+    const fetchMock = vitest.fn((request: Request) => {
+      requests.push(request);
+      return Promise.resolve(Response.json({ ok: true }));
+    });
+    const client = createClient(fetchMock, { kyOptions: { headers: { 'x-default': 'present' } } });
+
+    await client.sendRequest({ path: 'test' }, { kyOptions: { headers: { 'x-default': undefined } } });
+
+    expect(requests[0]?.headers.has('x-default')).toBe(false);
+  });
+
   test('should create an isolated client scoped to a user token', () => {
     const client = createClient(vitest.fn());
     const userClient = client.withUserToken('user-token');
