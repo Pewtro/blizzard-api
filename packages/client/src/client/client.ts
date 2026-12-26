@@ -187,7 +187,7 @@ export class BlizzardApiClient {
   } {
     const config = { ...this.defaults, ...options };
     const resourceToken = 'token' in resource && typeof resource.token === 'string' ? resource.token : undefined;
-    const token = resourceToken ?? options?.token ?? this.userToken ?? config.token;
+    const token = options?.token ?? resourceToken ?? this.userToken ?? config.token;
     if (!token) {
       throw new Error('No token has been set for this client.');
     }

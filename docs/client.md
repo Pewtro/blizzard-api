@@ -55,6 +55,9 @@ const response = await client.sendRequest(wow.commodities(), {
 });
 ```
 
+For requests, token precedence is: per-request `token` option, resource token,
+token from `withUserToken`, then the client default token.
+
 ## Retries and rate limits
 
 By default the client retries transient errors and HTTP 429 responses. Set

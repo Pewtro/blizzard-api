@@ -185,6 +185,24 @@ describe('client request behavior', () => {
     expect(config.headers.Authorization).toBe('Bearer user-token');
   });
 
+  test('should prefer a per-request token over a resource token', () => {
+    const client = createClient(vitest.fn());
+    const resource: Resource<{ id: number }, object, true> = { path: 'test', token: 'resource-token' };
+
+    const config = client.getRequestConfig(resource, { token: 'request-token' });
+
+    expect(config.headers.Authorization).toBe('Bearer request-token');
+  });
+
+  test('should prefer a resource token over the user-scoped token', () => {
+    const client = createClient(vitest.fn()).withUserToken('scoped-token');
+    const resource: Resource<{ id: number }, object, true> = { path: 'test', token: 'resource-token' };
+
+    const config = client.getRequestConfig(resource);
+
+    expect(config.headers.Authorization).toBe('Bearer resource-token');
+  });
+
   test('should prefer a resource locale over the client default locale', () => {
     const client = createClient(vitest.fn());
     const config = client.getRequestConfig({ parameters: { locale: 'de_DE' }, path: 'test' });
