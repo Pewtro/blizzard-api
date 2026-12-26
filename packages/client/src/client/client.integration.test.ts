@@ -189,25 +189,15 @@ describe('client', async () => {
       path: 'test',
     };
 
-    const emptyResponse = {
-      headers: {
-        get: () => '',
-      },
-      status: 200,
-      text: () => Promise.resolve(''),
-    };
+    const emptyBodyClient = new BlizzardApiClient({
+      key: 'test-key',
+      kyOptions: { fetch: () => Promise.resolve(new Response('')), retry: false },
+      origin: 'eu',
+      secret: 'test-secret',
+      token: 'test-token',
+    });
 
-    const clientWithEmptyBody = client as unknown as {
-      ky: {
-        get: () => Promise<typeof emptyResponse>;
-      };
-    };
-
-    clientWithEmptyBody.ky = {
-      get: () => Promise.resolve(emptyResponse),
-    };
-
-    await expect(client.sendRequest(resource)).resolves.toBeUndefined();
+    await expect(emptyBodyClient.sendRequest(resource)).resolves.toBeUndefined();
   });
 
   test('sendRequest should return undefined for 204 responses', async ({ expect }) => {
@@ -215,30 +205,15 @@ describe('client', async () => {
       path: 'test',
     };
 
-    const clientWithEmptyBody = client as unknown as {
-      ky: {
-        get: () => Promise<{
-          headers: {
-            get: (key: string) => string;
-          };
-          status: 204;
-          text: () => Promise<string>;
-        }>;
-      };
-    };
+    const noContentClient = new BlizzardApiClient({
+      key: 'test-key',
+      kyOptions: { fetch: () => Promise.resolve(new Response(undefined, { status: 204 })), retry: false },
+      origin: 'eu',
+      secret: 'test-secret',
+      token: 'test-token',
+    });
 
-    clientWithEmptyBody.ky = {
-      get: () =>
-        Promise.resolve({
-          headers: {
-            get: () => '',
-          },
-          status: 204,
-          text: () => Promise.resolve(''),
-        }),
-    };
-
-    await expect(client.sendRequest(resource)).resolves.toBeUndefined();
+    await expect(noContentClient.sendRequest(resource)).resolves.toBeUndefined();
   });
 
   test('sendRequest should throw an error when no access token is available', async ({ expect }) => {

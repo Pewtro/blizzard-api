@@ -261,6 +261,53 @@ describe('client request behavior', () => {
     expect(requests[0]?.headers.has('x-default')).toBe(false);
   });
 
+  test('should use a client-configured Ky JSON parser', async () => {
+    const parseJson = vitest.fn((text: string, { request, response }: { request: Request; response: Response }) => ({
+      body: text,
+      requestPath: new URL(request.url).pathname,
+      status: response.status,
+    }));
+    const fetchMock = vitest.fn(() => Promise.resolve(new Response('{"value":1}')));
+    const client = createClient(fetchMock, { kyOptions: { parseJson } });
+
+    const result = await client.sendRequest<{
+      body: string;
+      requestPath: string;
+      status: number;
+    }>({ path: 'test' });
+
+    expect(result).toStrictEqual({ body: '{"value":1}', requestPath: '/test', status: 200 });
+    expect(parseJson).toHaveBeenCalledTimes(1);
+  });
+
+  test('should let a per-request Ky JSON parser override the client parser', async () => {
+    const clientParser = vitest.fn(() => ({ source: 'client' }));
+    const requestParser = vitest.fn((text: string) => ({ source: text }));
+    const fetchMock = vitest.fn(() => Promise.resolve(new Response('request-parser')));
+    const client = createClient(fetchMock, { kyOptions: { parseJson: clientParser } });
+
+    const result = await client.sendRequest<{ source: string }>(
+      { path: 'test' },
+      { kyOptions: { parseJson: requestParser } },
+    );
+
+    expect(result).toStrictEqual({ source: 'request-parser' });
+    expect(requestParser).toHaveBeenCalledTimes(1);
+    expect(clientParser).not.toHaveBeenCalled();
+  });
+
+  test('should return undefined for empty successful responses', async () => {
+    const client = createClient(vitest.fn(() => Promise.resolve(new Response(''))));
+
+    await expect(client.sendRequest({ path: 'test' })).resolves.toBeUndefined();
+  });
+
+  test('should return undefined for 204 responses', async () => {
+    const client = createClient(vitest.fn(() => Promise.resolve(new Response(undefined, { status: 204 }))));
+
+    await expect(client.sendRequest({ path: 'test' })).resolves.toBeUndefined();
+  });
+
   test('should create an isolated client scoped to a user token', () => {
     const client = createClient(vitest.fn());
     const userClient = client.withUserToken('user-token');

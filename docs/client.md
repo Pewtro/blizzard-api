@@ -46,7 +46,7 @@ are important to your application.
 ## Per-request overrides
 
 Any `ClientOptions` field can be overridden per request, including `kyOptions`
-for retries, timeouts and hooks:
+for retries, timeouts, hooks and custom JSON parsing:
 
 ```ts
 const response = await client.sendRequest(wow.commodities(), {

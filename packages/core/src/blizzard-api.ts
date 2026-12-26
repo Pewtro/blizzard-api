@@ -12,11 +12,7 @@ const _regionLocaleMap = {
 } as const satisfies Record<Origins, Array<Locales>>;
 
 /**
- * A locale type that suggests known values while allowing other locale strings.
- * @param KnownLocale The locales documented for the origin.
- */
-/**
- * The locale values listed in the region-locale map.
+ * The finite set of locale values listed in the region-locale map.
  */
 export type SupportedLocales = (typeof _regionLocaleMap)[Origins][number];
 

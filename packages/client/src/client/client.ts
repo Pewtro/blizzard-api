@@ -279,9 +279,23 @@ export class BlizzardApiClient {
       url.searchParams.set(key, String(value));
     }
 
-    const response = await this.ky.get<T>(url, {
+    const configuredParser = options?.kyOptions?.parseJson ?? this.defaultKyOptions?.parseJson;
+    const response = this.ky.get<T>(url, {
       ...options?.kyOptions,
       headers: mergeRequestHeaders(config.headers, options?.kyOptions?.headers),
+      parseJson: (text, context) => {
+        if (!text.trim()) {
+          return;
+        }
+
+        if (configuredParser) {
+          return configuredParser(text, context);
+        }
+
+        const parsedJson: unknown = JSON.parse(text);
+
+        return parsedJson;
+      },
       //Set after the spread so that per request options can lower the retry limit or opt out of retrying, rather than silently falling back to the defaults.
       retry: getRetryOptions({
         kyOptions: { ...this.defaultKyOptions, ...options?.kyOptions },
@@ -290,20 +304,7 @@ export class BlizzardApiClient {
       }),
     });
 
-    // Some endpoints return a 204 status code with no content,
-    // while others return a 200 status code with an empty body.
-    // We must check for empty responses before trying to parse JSON, otherwise
-    // a valid empty payload can be treated as invalid JSON and crash the client.
-    if (response.status === 204 || response.headers.get('Content-Length') === '0') {
-      return;
-    }
-
-    const text = await response.text();
-    if (!text.trim()) {
-      return;
-    }
-
-    return JSON.parse(text) as T;
+    return response.json<T | undefined>();
   }
 
   /**
