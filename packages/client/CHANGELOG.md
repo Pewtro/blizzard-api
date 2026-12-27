@@ -1,5 +1,23 @@
 # @blizzard-api/client
 
+## 5.6.0
+
+### Minor Changes
+
+- 0adbd05: Allow mapped Blizzard locales to be used with any API origin.
+
+### Patch Changes
+
+- b39bd13: Await asynchronous token refresh callbacks.
+- 030603a: Preserve per-request headers when building requests.
+- be63ea3: Respect resource locales when building request parameters.
+- fbdcdb3: Honor Ky's configured JSON parser for API responses.
+- 71c7e06: Let per-request tokens override resource tokens.
+- 73995e2: Update ky to 2.3.0
+- Updated dependencies [9d7fd16]
+- Updated dependencies [0adbd05]
+  - @blizzard-api/core@4.6.0
+
 ## 5.5.9
 
 ### Patch Changes
