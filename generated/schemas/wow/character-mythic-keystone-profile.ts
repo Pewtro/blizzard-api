@@ -10,30 +10,21 @@ import {
   responseBaseSchema,
 } from '../core';
 
-const currentPeriodSchema = z.strictObject({
-  period: idKeySchema,
-});
-
 const mythicRatingSchema = z.strictObject({
   color: colorSchema,
   rating: z.number(),
 });
 
+const memberCharacterSchema = nameIdSchema.extend({
+  realm: realmSchema,
+  slug: z.string().optional(),
+});
+
 const memberSchema = z.strictObject({
-  character: nameIdSchema.and(
-    z.strictObject({
-      realm: realmSchema,
-    }),
-  ),
+  character: memberCharacterSchema,
   equipped_item_level: z.number(),
   race: nameIdKeySchema,
   specialization: nameIdKeySchema,
-});
-
-export const characterMythicKeystoneProfileIndexResponseSchema = responseBaseSchema.extend({
-  character: characterSchema,
-  current_period: currentPeriodSchema,
-  seasons: z.array(idKeySchema).optional(),
 });
 
 const bestRunSchema = z.strictObject({
@@ -41,10 +32,16 @@ const bestRunSchema = z.strictObject({
   dungeon: nameIdKeySchema,
   duration: z.number(),
   is_completed_within_time: z.boolean(),
-  keystone_affixes: z.array(nameIdKeySchema),
+  keystone_affixes: z.array(nameIdKeySchema).optional(),
   keystone_level: z.number(),
+  map_rating: mythicRatingSchema.optional(),
   members: z.array(memberSchema),
   mythic_rating: mythicRatingSchema,
+});
+
+const currentPeriodSchema = z.strictObject({
+  best_runs: z.array(bestRunSchema).optional(),
+  period: idKeySchema,
 });
 
 export const characterMythicKeystoneSeasonDetailsResponseSchema = responseBaseSchema.extend({
@@ -52,4 +49,11 @@ export const characterMythicKeystoneSeasonDetailsResponseSchema = responseBaseSc
   character: characterSchema,
   mythic_rating: mythicRatingSchema,
   season: idKeySchema,
+});
+
+export const characterMythicKeystoneProfileIndexResponseSchema = responseBaseSchema.extend({
+  character: characterSchema,
+  current_mythic_rating: mythicRatingSchema.optional(),
+  current_period: currentPeriodSchema,
+  seasons: z.array(idKeySchema).optional(),
 });
