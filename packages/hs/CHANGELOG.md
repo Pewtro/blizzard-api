@@ -1,5 +1,14 @@
 # @blizzard-api/hs
 
+## 3.2.11
+
+### Patch Changes
+
+- 17a011e: Preserve zero-valued Hearthstone card search filters
+- Updated dependencies [9d7fd16]
+- Updated dependencies [0adbd05]
+  - @blizzard-api/core@4.6.0
+
 ## 3.2.10
 
 ### Patch Changes
