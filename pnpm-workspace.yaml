@@ -19,7 +19,7 @@ autoDedupe: true
 # Keep TypeDoc and its transitive consumers on minimatch's fixed major.
 # TypeDoc's use of the removed v10 matchOne API is patched below.
 overrides:
-  'minimatch@10': 11.0.10
+  'minimatch@10': 11.0.25
 
 lockfile:
   includeResolutionSettings: true
